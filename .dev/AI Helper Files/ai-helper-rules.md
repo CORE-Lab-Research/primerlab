@@ -44,6 +44,9 @@ If unsure → do not modify.
 
 ### **1.6 Use Session Log (MANDATORY)**
 
+Keep the log local: `.dev/AI Helper Files/SESSION_LOG.md` is not committed
+(add it to `.git/info/exclude`). Create it if it does not exist.
+
 At the **start** of every session:
 
 * Read `.dev/AI Helper Files/SESSION_LOG.md`
