@@ -273,13 +273,21 @@ def run_pcr_workflow(config: Dict[str, Any]) -> WorkflowResult:
 
                     # Add to result
                     result.offtarget_check = {
+                        "search_failed": offtarget_result.search_failed,
+                        "errors": offtarget_result.errors,
                         "forward_offtargets": offtarget_result.forward_result.offtarget_count,
                         "reverse_offtargets": offtarget_result.reverse_result.offtarget_count,
                         "specificity_score": combined_score.overall_score,
                         "grade": combined_score.grade,
                         "is_specific": combined_score.is_acceptable
                     }
-                    logger.info(f"Off-target check: {combined_score.grade} ({combined_score.overall_score:.1f})")
+                    if offtarget_result.search_failed:
+                        logger.warning(
+                            "Off-target check failed, specificity NOT assessed: "
+                            + "; ".join(offtarget_result.errors)
+                        )
+                    else:
+                        logger.info(f"Off-target check: {combined_score.grade} ({combined_score.overall_score:.1f})")
             else:
                 logger.warning("Off-target enabled but no database specified")
         except Exception as e:

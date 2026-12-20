@@ -1071,6 +1071,8 @@ def main():
                 })
             else:
                 result_dict = {
+                    "search_failed": result.search_failed,
+                    "error": result.error,
                     "primer_seq": result.primer_seq,
                     "offtargets": result.offtarget_count,
                     "ontargets": len(result.on_target_hits),
@@ -1086,6 +1088,12 @@ def main():
 
             if args.json:
                 print(json.dumps(result_dict, indent=2))
+            elif combined.search_failed:
+                errors = result.errors if hasattr(result, 'forward_result') else [f"{result.primer_id}: {result.error}"]
+                print("❌ Off-target search failed: specificity was NOT assessed")
+                for error in errors:
+                    print(f"   {error}")
+                print(f"\n📁 Output: {output_dir}")
             else:
                 print(f"✅ Specificity Score: {combined.overall_score:.1f} (Grade: {combined.grade})")
                 if hasattr(result, 'forward_result'):
@@ -1105,6 +1113,9 @@ def main():
                 print(f"   • blast_result.json")
                 print(f"   • specificity_report.md")
 
+            # os._exit skips stdio cleanup; flush first or piped output is lost.
+            sys.stdout.flush()
+            sys.stderr.flush()
             os._exit(0 if combined.is_acceptable else 1)
 
         except Exception as e:

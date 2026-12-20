@@ -23,9 +23,10 @@ class SpecificityScore:
         binding_score: Score based on off-target binding sites
         mismatch_score: Score based on 3' mismatches
         product_score: Score based on potential products
-        grade: 'A', 'B', 'C', 'D', or 'F'
+        grade: 'A', 'B', 'C', 'D', or 'F', or 'N/A' if the search failed
         is_acceptable: True if score >= threshold
         details: Detailed breakdown
+        search_failed: True if specificity could not be assessed
     """
     overall_score: float
     binding_score: float = 100.0
@@ -34,9 +35,15 @@ class SpecificityScore:
     grade: str = "A"
     is_acceptable: bool = True
     details: Dict[str, Any] = field(default_factory=dict)
+    search_failed: bool = False
 
     def __post_init__(self):
         """Calculate grade based on overall score."""
+        if self.search_failed:
+            self.grade = "N/A"
+            self.is_acceptable = False
+            return
+
         if self.overall_score >= 90:
             self.grade = "A"
         elif self.overall_score >= 80:
@@ -101,6 +108,9 @@ class SpecificityScorer:
         Returns:
             SpecificityScore with breakdown
         """
+        if offtarget_result.search_failed:
+            return self._failed_score({"error": offtarget_result.error})
+
         # Calculate binding score
         binding_score = self._calculate_binding_score(offtarget_result.offtargets)
 
@@ -154,6 +164,10 @@ class SpecificityScorer:
         if pair_result.probe_result:
             probe_score = self.score_primer(pair_result.probe_result)
 
+        if pair_result.search_failed:
+            combined = self._failed_score({"errors": pair_result.errors})
+            return fwd_score, rev_score, combined
+
         # Calculate combined with product penalty
         product_score = self._calculate_product_score(pair_result.potential_products)
 
@@ -190,6 +204,18 @@ class SpecificityScorer:
         )
 
         return (fwd_score, rev_score, combined)
+
+    @staticmethod
+    def _failed_score(details: Dict[str, Any]) -> SpecificityScore:
+        """Score for a search that did not complete: not assessed, not acceptable."""
+        return SpecificityScore(
+            overall_score=0.0,
+            binding_score=0.0,
+            mismatch_score=0.0,
+            product_score=0.0,
+            details=details,
+            search_failed=True,
+        )
 
     def _calculate_binding_score(self, offtargets: List[OfftargetHit]) -> float:
         """Calculate score based on off-target binding sites."""

@@ -148,6 +148,9 @@ class OfftargetResult:
         raw_hits: Complete list of all raw BLAST hits unfiltered
         specificity_score: Overall specificity score (0-100)
         warnings: List of warning messages
+        search_failed: True if the database search did not run to completion,
+            in which case specificity was not assessed
+        error: Error message from the failed search, if any
     """
     primer_id: str
     primer_seq: str
@@ -161,10 +164,14 @@ class OfftargetResult:
     raw_hits: List[OfftargetHit] = field(default_factory=list)
     specificity_score: float = 100.0
     warnings: List[str] = field(default_factory=list)
+    search_failed: bool = False
+    error: Optional[str] = None
 
     def to_dict(self) -> Dict[str, Any]:
         """Export to dictionary for JSON serialization."""
         return {
+            "search_failed": self.search_failed,
+            "error": self.error,
             "primer_id": self.primer_id,
             "primer_seq": self.primer_seq,
             "target_id": self.target_id,
@@ -216,6 +223,8 @@ class PrimerPairOfftargetResult:
             self.is_specific = False
         if self.probe_result and self.probe_result.specificity_score < 80:
             self.is_specific = False
+        if self.search_failed:
+            self.is_specific = False
 
         # Combine warnings
         self.warnings = (
@@ -225,9 +234,27 @@ class PrimerPairOfftargetResult:
         if self.probe_result:
             self.warnings.extend(self.probe_result.warnings)
 
+    def _results(self) -> List[OfftargetResult]:
+        results = [self.forward_result, self.reverse_result]
+        if self.probe_result:
+            results.append(self.probe_result)
+        return results
+
+    @property
+    def search_failed(self) -> bool:
+        """True if any primer's database search failed."""
+        return any(r.search_failed for r in self._results())
+
+    @property
+    def errors(self) -> List[str]:
+        """Error messages from failed searches, labelled by primer."""
+        return [f"{r.primer_id}: {r.error}" for r in self._results() if r.search_failed]
+
     def to_dict(self) -> Dict[str, Any]:
         """Export to dictionary for JSON serialization."""
         data = {
+            "search_failed": self.search_failed,
+            "errors": self.errors,
             "forward_result": self.forward_result.to_dict(),
             "reverse_result": self.reverse_result.to_dict(),
             "combined_score": self.combined_score,
@@ -324,11 +351,18 @@ class OfftargetFinder:
         )
 
         if not blast_result.success:
+            error = (blast_result.error or "unknown error").strip()
+            logger.error(f"Off-target search failed for {primer_id}: {error}")
+            # A failed search says nothing about specificity, so it must not
+            # fall through to the default score of 100.
             return OfftargetResult(
                 primer_id=primer_id,
                 primer_seq=primer_seq,
                 target_id=target,
-                warnings=[f"Search failed: {blast_result.error}"]
+                specificity_score=0.0,
+                warnings=[f"Search failed: {error}"],
+                search_failed=True,
+                error=error,
             )
 
         # Process hits

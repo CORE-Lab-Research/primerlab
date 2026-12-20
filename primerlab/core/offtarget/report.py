@@ -44,8 +44,22 @@ def generate_specificity_report(
     lines.append("|--------|-------|")
     lines.append(f"| **Overall Score** | {score.overall_score:.1f} |")
     lines.append(f"| **Grade** | {score.grade} |")
-    lines.append(f"| **Status** | {'✅ Specific' if score.is_acceptable else '⚠️ Low Specificity'} |")
+    if score.search_failed:
+        status = "❌ Search failed: specificity not assessed"
+    elif score.is_acceptable:
+        status = "✅ Specific"
+    else:
+        status = "⚠️ Low Specificity"
+    lines.append(f"| **Status** | {status} |")
     lines.append("")
+
+    if score.search_failed:
+        errors = score.details.get("errors") or [score.details.get("error")]
+        lines.append("### Search Errors")
+        lines.append("")
+        for error in errors:
+            lines.append(f"- {error}")
+        lines.append("")
 
     # Score breakdown
     lines.append("### Score Breakdown")

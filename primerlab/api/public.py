@@ -267,6 +267,8 @@ def check_offtargets(
     fwd_score, rev_score, combined = scorer.score_primer_pair(result)
 
     return {
+        "search_failed": result.search_failed,
+        "errors": result.errors,
         "specificity_score": combined.overall_score,
         "grade": combined.grade,
         "is_specific": combined.is_acceptable,
