@@ -1,10 +1,10 @@
 name: primerlab
-title: PrimerLab Genomic
+title: PrimerLab
 base: core24
 adopt-info: primerlab
 summary: Automated primer and probe design for PCR, qPCR and CRISPR
 description: |
-  PrimerLab Genomic is a modular bioinformatics framework for automated
+  PrimerLab is a modular bioinformatics framework for automated
   primer and probe design, with thermodynamic QC, off-target checks and
   reproducible, config-driven workflows.
 
@@ -15,10 +15,10 @@ description: |
   is stored inside the snap's own data directory,
   ~/snap/primerlab/current/.primerlab, because of snap confinement.
 license: GPL-2.0-only
-website: https://github.com/CORE-Lab-Research/primerlab-genomic
-source-code: https://github.com/CORE-Lab-Research/primerlab-genomic
-issues: https://github.com/CORE-Lab-Research/primerlab-genomic/issues
-contact: https://github.com/CORE-Lab-Research/primerlab-genomic/issues
+website: https://github.com/CORE-Lab-Research/primerlab
+source-code: https://github.com/CORE-Lab-Research/primerlab
+issues: https://github.com/CORE-Lab-Research/primerlab/issues
+contact: https://github.com/CORE-Lab-Research/primerlab/issues
 confinement: strict
 
 lint:
@@ -50,10 +50,6 @@ parts:
   primerlab:
     plugin: python
     source: .
-    python-packages:
-      # PDF reports are rendered with xhtml2pdf, which pyproject.toml
-      # does not declare yet.
-      - xhtml2pdf
     stage-packages:
       - ncbi-blast+
       - vienna-rna
