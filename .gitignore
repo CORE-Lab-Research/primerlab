@@ -143,3 +143,8 @@ graphify-out/
 benchmarks/cache/
 benchmarks/results/
 benchmarks/__pycache__/
+
+# Snapcraft build outputs
+stage/
+prime/
+*.snap
