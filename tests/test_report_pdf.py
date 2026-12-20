@@ -6,6 +6,7 @@ while the code imports xhtml2pdf, so PDF reports failed after pip install.
 """
 
 import fnmatch
+import logging
 import tomllib
 from pathlib import Path
 
@@ -45,3 +46,14 @@ def test_to_pdf_writes_a_pdf(tmp_path):
     ReportGenerator().to_pdf(str(out))
 
     assert out.read_bytes().startswith(b"%PDF")
+
+
+def test_pdf_has_no_missing_glyphs(tmp_path, caplog):
+    # The built-in PDF fonts cover Latin-1 only; anything else prints as a box.
+    pytest.importorskip("xhtml2pdf")
+
+    with caplog.at_level(logging.WARNING):
+        ReportGenerator().to_pdf(str(tmp_path / "report.pdf"))
+
+    missing = [r.getMessage() for r in caplog.records if "No font" in r.getMessage()]
+    assert not missing, missing
