@@ -183,6 +183,21 @@ parameters:
     end_stability: 1.0
 ```
 
+### Candidate Ranking
+
+After QC, PrimerLab orders the surviving candidates and picks the first one.
+
+```yaml
+qc:
+  ranking_mode: quality   # 'quality' (default) or 'penalty'
+```
+
+- `quality`: rank by PrimerLab's composite quality score; Primer3's penalty only breaks ties.
+- `penalty`: keep Primer3's own penalty order, as in versions before 1.3.
+
+The same config can therefore select a different primer pair than PrimerLab 1.2 did.
+Set `ranking_mode: penalty` to reproduce earlier results.
+
 ---
 
 ## Output Configuration

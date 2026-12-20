@@ -107,6 +107,15 @@ class RerankingEngine:
 
         self.show_alternatives = params.get("show_alternatives", 5)
 
+        # Candidate ordering. "quality" ranks by the composite quality score
+        # this engine computes; "penalty" reproduces the pre-1.3 behaviour of
+        # keeping Primer3's own penalty order among QC survivors.
+        self.ranking_mode = qc_config.get("ranking_mode", "quality")
+        if self.ranking_mode not in ("quality", "penalty"):
+            raise ValueError(
+                f"ranking_mode must be 'quality' or 'penalty', got {self.ranking_mode!r}"
+            )
+
         # v0.1.3: Seed for reproducible selection
         self.seed = advanced.get("seed", None)
         if self.seed is not None:
@@ -346,8 +355,20 @@ class RerankingEngine:
                 for reason in details.get("rejection_reasons", []):
                     self.rationale_tracker.record_rejection(i, reason)
 
-        # Sort: QC-passing first, then by Primer3 penalty
-        candidates.sort(key=lambda c: (not c["passes_qc"], c["primer3_penalty"]))
+        # Sort: QC-passing candidates first, then by the configured criterion.
+        # In "quality" mode the composite score decides and the Primer3 penalty
+        # only breaks ties, so the score this engine computes actually governs
+        # selection rather than being reported alongside an unchanged order.
+        if self.ranking_mode == "quality":
+            candidates.sort(
+                key=lambda c: (
+                    not c["passes_qc"],
+                    -c["quality_score"],
+                    c["primer3_penalty"],
+                )
+            )
+        else:
+            candidates.sort(key=lambda c: (not c["passes_qc"], c["primer3_penalty"]))
 
         logger.info(f"Evaluated {len(candidates)} candidates, {sum(1 for c in candidates if c['passes_qc'])} pass QC")
 
