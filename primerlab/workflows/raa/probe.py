@@ -14,12 +14,12 @@ Peer-reviewed RAA/RPA Literature:
 - Piepenburg O et al. (2006). DNA Detection Using Recombination Proteins.
   PLoS Biology 4(7):e204.
   [Original RPA methodology — foundational basis for probe design rationale]
-- Abd El Wahed A et al. (2013). Recombinase Polymerase Amplification Assay
-  for Rapid Diagnostics of Dengue Infection. PLoS ONE 8(11):e71753.
+- Abd El Wahed A et al. (2015). Recombinase Polymerase Amplification Assay
+  for Rapid Diagnostics of Dengue Infection. PLoS ONE 10(6):e0129682.
   [Demonstrated probe Tm and THF placement constraints in practice]
-- Euler M et al. (2012). Development of a Panel of Recombinase Polymerase
+- Euler M et al. (2013). Development of a Panel of Recombinase Polymerase
   Amplification Assays for Detection of Biothreat Agents.
-  Journal of Clinical Microbiology 50(4):1352-1354.
+  Journal of Clinical Microbiology 51(4):1110-1117.
   [Empirical validation of probe design rules for pathogen detection]
 
 Thermodynamic Model for Isothermal Conditions:
