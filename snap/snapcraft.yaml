@@ -1,0 +1,67 @@
+name: primerlab
+title: PrimerLab Genomic
+base: core24
+adopt-info: primerlab
+summary: Automated primer and probe design for PCR, qPCR and CRISPR
+description: |
+  PrimerLab Genomic is a modular bioinformatics framework for automated
+  primer and probe design, with thermodynamic QC, off-target checks and
+  reproducible, config-driven workflows.
+
+  This snap bundles the external tools PrimerLab calls at runtime:
+  NCBI BLAST+ (blastn, makeblastdb) and ViennaRNA (RNAfold, RNAcofold).
+
+  Data that PrimerLab keeps in ~/.primerlab (history database, BLAST cache)
+  is stored inside the snap's own data directory,
+  ~/snap/primerlab/current/.primerlab, because of snap confinement.
+license: GPL-2.0-only
+website: https://github.com/CORE-Lab-Research/primerlab-genomic
+source-code: https://github.com/CORE-Lab-Research/primerlab-genomic
+issues: https://github.com/CORE-Lab-Research/primerlab-genomic/issues
+contact: https://github.com/CORE-Lab-Research/primerlab-genomic/issues
+confinement: strict
+
+lint:
+  ignore:
+    # libvalid.so is BLAST+'s sequence validation library, not a GPU library.
+    # The gpu linter's "libva*so*" pattern matches it by prefix.
+    - gpu:
+        - usr/lib/ncbi-blast+/libvalid.so
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  primerlab:
+    command: bin/primerlab
+    environment:
+      MPLBACKEND: Agg
+      MPLCONFIGDIR: $SNAP_USER_DATA/.config/matplotlib
+      # Ubuntu's ncbi-blast+ binaries carry RUNPATH=/usr/lib/ncbi-blast+,
+      # which points at the base snap at runtime, not at $SNAP.
+      LD_LIBRARY_PATH: $SNAP/usr/lib/ncbi-blast+:$LD_LIBRARY_PATH
+    plugs:
+      - home
+      - network
+      - removable-media
+
+parts:
+  primerlab:
+    plugin: python
+    source: .
+    python-packages:
+      # PDF reports are rendered with xhtml2pdf, which pyproject.toml
+      # does not declare yet.
+      - xhtml2pdf
+    stage-packages:
+      - ncbi-blast+
+      - vienna-rna
+    override-pull: |
+      craftctl default
+      version="$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+      craftctl set version="$version"
+      case "$version" in
+        *dev*|*rc*) craftctl set grade=devel ;;
+        *) craftctl set grade=stable ;;
+      esac

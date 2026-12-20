@@ -138,3 +138,8 @@ paper/
 
 # graphify knowledge graph artifacts
 graphify-out/
+
+# Snapcraft build outputs
+stage/
+prime/
+*.snap
