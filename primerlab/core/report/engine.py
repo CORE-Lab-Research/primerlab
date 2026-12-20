@@ -22,8 +22,6 @@ class ReportEngine:
             )
         
         self.template_dir = template_dir
-        # Ensure template directory exists
-        os.makedirs(self.template_dir, exist_ok=True)
         
         self.env = Environment(
             loader=FileSystemLoader(self.template_dir),
