@@ -1,0 +1,325 @@
+# Benchmark reference loci.
+#
+# Every entry resolves to a window inside an annotated feature of a live NCBI
+# record. Sequences are never stored here -- `fetch_reference_loci.py` retrieves
+# them and records the provenance of each extraction.
+#
+# Fields:
+#   id            stable identifier used in result tables
+#   accession     NCBI nuccore accession (version pinned by the retrieval)
+#   feature_type  GenBank feature type(s) to search (default: CDS)
+#   match         qualifier -> case-insensitive regex; all must match
+#   copy_index    which matching feature to take when several match (default 0)
+#   offset        window start inside the feature, or "center" (default)
+#   length        window length in nt
+#
+# Default window is 300 nt centred on the feature, which comfortably contains
+# the 80-250 bp products the benchmark asks Primer3 for.
+
+defaults:
+  length: 300
+  offset: center
+
+loci:
+  # ---- Category 1: Respiratory RNA viruses ----
+  - id: SARS-CoV-2_N_Gene
+    accession: NC_045512.2
+    category: Respiratory RNA Virus
+    gene: Nucleocapsid (N)
+    feature_type: CDS
+    match: {gene: "^N$"}
+    length: 300
+
+  - id: SARS-CoV-2_ORF1ab_RdRp
+    accession: NC_045512.2
+    category: Respiratory RNA Virus
+    gene: RdRp (nsp12)
+    feature_type: mat_peptide
+    match: {product: "RNA-dependent RNA polymerase"}
+    length: 300
+
+  - id: SARS-CoV-2_Spike_RBD
+    accession: NC_045512.2
+    category: Respiratory RNA Virus
+    gene: Spike (RBD)
+    feature_type: CDS
+    match: {gene: "^S$"}
+    offset: 990          # receptor-binding domain, ~aa 331-530
+    length: 300
+
+  - id: Influenza_A_M1
+    accession: NC_002016.1
+    category: Respiratory RNA Virus
+    gene: Matrix protein 1 (M1)
+    feature_type: CDS
+    match: {gene: "^M1$"}
+    length: 300
+
+  - id: Influenza_A_HA_H1N1
+    accession: NC_026433.1
+    category: Respiratory RNA Virus
+    gene: Hemagglutinin (HA)
+    feature_type: CDS
+    match: {gene: "^HA$"}
+    offset: 1000         # centred window hits ambiguous bases at nt 715/718
+    length: 300
+
+  - id: Influenza_B_HA
+    # NC_002204.1 is segment 1 (PB1), not HA; segment 4 carries HA.
+    accession: NC_002207.1
+    category: Respiratory RNA Virus
+    gene: Hemagglutinin (HA)
+    feature_type: CDS
+    match: {gene: "^HA$"}
+    length: 300
+
+  - id: RSV_A_Fusion_F
+    accession: NC_038235.1
+    category: Respiratory RNA Virus
+    gene: Fusion protein (F)
+    feature_type: CDS
+    match: {gene: "^F$"}
+    length: 300
+
+  - id: RSV_B_Nucleoprotein_N
+    accession: NC_001781.1
+    category: Respiratory RNA Virus
+    gene: Nucleoprotein (N)
+    feature_type: CDS
+    match: {gene: "^N$"}
+    length: 300
+
+  - id: Human_Metapneumovirus_N
+    accession: NC_039199.1
+    category: Respiratory RNA Virus
+    gene: Nucleoprotein (N)
+    feature_type: CDS
+    match: {gene: "^N$"}
+    length: 300
+
+  - id: Measles_Virus_N
+    accession: NC_001498.1
+    category: Respiratory RNA Virus
+    gene: Nucleoprotein (N)
+    feature_type: CDS
+    match: {gene: "^N$"}
+    length: 300
+
+  - id: Rhinovirus_A_VP1
+    accession: NC_001617.1
+    category: Respiratory RNA Virus
+    gene: VP1 capsid
+    feature_type: mat_peptide
+    match: {product: "VP1"}
+    length: 300
+
+  # ---- Category 2: Vector-borne and haemorrhagic RNA viruses ----
+  - id: Dengue_Virus_1_NS1
+    accession: NC_001477.1
+    category: Vector-Borne RNA Virus
+    gene: NS1
+    feature_type: mat_peptide
+    match: {product: "NS1|nonstructural protein 1"}
+    length: 300
+
+  - id: Dengue_Virus_2_Envelope
+    accession: NC_001474.2
+    category: Vector-Borne RNA Virus
+    gene: Envelope (E)
+    feature_type: mat_peptide
+    match: {product: "envelope"}
+    length: 300
+
+  - id: Dengue_Virus_3_Capsid
+    accession: NC_001475.2
+    category: Vector-Borne RNA Virus
+    gene: Capsid (C)
+    feature_type: mat_peptide
+    match: {product: "capsid"}
+    length: 300
+
+  - id: Zika_Virus_Envelope
+    accession: NC_012532.1
+    category: Vector-Borne RNA Virus
+    gene: Envelope (E)
+    # No mat_peptide annotation on this record; offsets are into the polyprotein.
+    feature_type: CDS
+    match: {gene: "POLY"}
+    offset: 900          # E protein, ~aa 291-790
+    length: 300
+
+  - id: Zika_Virus_NS5_RdRp
+    accession: NC_012532.1
+    category: Vector-Borne RNA Virus
+    gene: NS5
+    feature_type: CDS
+    match: {gene: "POLY"}
+    offset: 7600         # NS5, ~aa 2521-3423
+    length: 300
+
+  - id: Chikungunya_Virus_E1
+    accession: NC_004162.2
+    category: Vector-Borne RNA Virus
+    gene: E1 envelope
+    feature_type: CDS
+    match: {product: "^structural polyprotein$"}
+    offset: 2450         # E1 occupies the C-terminal ~439 aa
+    length: 300
+
+  - id: Ebola_Virus_Zaire_NP
+    accession: NC_002549.1
+    category: Vector-Borne RNA Virus
+    gene: Nucleoprotein (NP)
+    feature_type: CDS
+    match: {gene: "^NP$"}
+    length: 300
+
+  - id: Marburg_Virus_NP
+    accession: NC_001608.3
+    category: Vector-Borne RNA Virus
+    gene: Nucleoprotein (NP)
+    feature_type: CDS
+    match: {gene: "^NP$"}
+    length: 300
+
+  # ---- Category 3: DNA viruses and zoonoses ----
+  - id: Mpox_Virus_F3L
+    accession: NC_063383.1
+    category: DNA Virus / Zoonosis
+    gene: F3L / OPG homolog
+    feature_type: CDS
+    match: {gene: "OPG054|F3L"}
+    length: 300
+
+  - id: HSV_1_Glycoprotein_D
+    accession: NC_001806.2
+    category: DNA Virus / Zoonosis
+    gene: Glycoprotein D (US6)
+    feature_type: CDS
+    match: {gene: "US6"}
+    length: 300
+
+  - id: Cytomegalovirus_UL83_pp65
+    accession: NC_006273.2
+    category: DNA Virus / Zoonosis
+    gene: UL83 (pp65)
+    feature_type: CDS
+    match: {gene: "UL83"}
+    length: 300
+
+  - id: Epstein_Barr_Virus_EBNA1
+    accession: NC_007605.1
+    category: DNA Virus / Zoonosis
+    gene: EBNA-1
+    feature_type: CDS
+    match: {gene: "EBNA-1"}
+    offset: 1400         # skip the Gly-Ala repeat (~aa 90-325); DNA-binding domain
+    length: 300
+
+  - id: HPV_16_E6
+    accession: NC_001526.4
+    category: DNA Virus / Zoonosis
+    gene: E6 oncogene
+    feature_type: CDS
+    match: {gene: "^E6$"}
+    length: 300
+
+  - id: Hepatitis_B_Virus_Core
+    accession: NC_003977.2
+    category: DNA Virus / Zoonosis
+    gene: Core antigen (HBcAg)
+    feature_type: CDS
+    match: {gene: "^C$"}
+    length: 300
+
+  - id: Adenovirus_Hexon
+    accession: NC_001405.1
+    category: DNA Virus / Zoonosis
+    gene: Hexon
+    feature_type: CDS
+    match: {product: "hexon"}
+    length: 300
+
+  # ---- Category 4: Bacterial pathogens and AMR determinants ----
+  - id: M_tuberculosis_IS6110
+    accession: NC_000962.3
+    category: Bacterial Pathogen
+    gene: IS6110 transposase
+    feature_type: mobile_element
+    match: {mobile_element_type: "IS6110"}
+    copy_index: 0        # multi-copy element; copy 1 of several
+    length: 300
+
+  - id: M_tuberculosis_rpoB_RRDR
+    accession: NC_000962.3
+    category: Bacterial Pathogen
+    gene: rpoB rifampicin-resistance determining region
+    feature_type: CDS
+    match: {gene: "rpoB"}
+    offset: 1200         # spans codons ~401-500, contains the RRDR
+    length: 300
+
+  - id: S_aureus_mecA
+    accession: NC_007793.1
+    category: Bacterial Pathogen
+    gene: mecA (methicillin resistance)
+    feature_type: CDS
+    match: {gene: "mecA"}
+    length: 300
+
+  - id: E_coli_uidA
+    accession: NC_000913.3
+    category: Bacterial Pathogen
+    gene: uidA (beta-glucuronidase)
+    feature_type: CDS
+    match: {gene: "uidA"}
+    length: 300
+
+  - id: K_pneumoniae_blaSHV
+    accession: NC_016845.1
+    category: Bacterial Pathogen
+    gene: blaSHV-11 (intrinsic beta-lactamase)
+    feature_type: CDS
+    match: {product: "^beta-lactamase SHV-11$"}
+    length: 300
+
+  - id: P_aeruginosa_gyrB
+    accession: NC_002516.2
+    category: Bacterial Pathogen
+    gene: gyrB (DNA gyrase subunit B)
+    feature_type: CDS
+    match: {gene: "gyrB"}
+    length: 300
+
+  - id: S_enterica_invA
+    accession: NC_003197.2
+    category: Bacterial Pathogen
+    gene: invA (invasion protein A)
+    feature_type: CDS
+    match: {gene: "invA"}
+    length: 300
+
+  # ---- Category 5: Human diagnostic controls ----
+  - id: Human_ACTB_Control
+    accession: NM_001101.5
+    category: Human Diagnostic Control
+    gene: Beta-actin (ACTB)
+    feature_type: CDS
+    match: {gene: "ACTB"}
+    length: 300
+
+  - id: Human_GAPDH_Control
+    accession: NM_002046.7
+    category: Human Diagnostic Control
+    gene: GAPDH
+    feature_type: CDS
+    match: {gene: "GAPDH"}
+    length: 300
+
+  - id: Human_B2M_Control
+    accession: NM_004048.4
+    category: Human Diagnostic Control
+    gene: Beta-2-microglobulin (B2M)
+    feature_type: CDS
+    match: {gene: "B2M"}
+    length: 300

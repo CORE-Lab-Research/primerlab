@@ -378,7 +378,7 @@ primerlab-genomic/
 │   │   └── qpcr/         # qPCR workflow
 │   ├── api/              # Public API
 │   └── config/           # Default configurations
-├── tests/                # 1286 automated tests
+├── tests/                # 1455 automated tests
 ├── docs/                 # User documentation
 ├── examples/             # Example files
 │   └── insilico/         # In-silico PCR examples
@@ -458,6 +458,27 @@ Key principles:
 * No cross-layer imports
 * Deterministic, reproducible outputs
 * All features need tests
+
+---
+
+## 🔬 Reproducing Manuscript Benchmarks
+
+The benchmarks behind the associated publication are reproducible from public
+NCBI records. Every sequence is fetched, checked against its source record, and
+stored with its provenance:
+
+```bash
+export NCBI_EMAIL="you@institution.edu"
+python benchmarks/fetch_reference_loci.py   # retrieve loci + provenance
+python benchmarks/validate_loci.py          # quality gate, must pass first
+python benchmarks/run_head_to_head.py
+python benchmarks/run_raa_probes.py
+python benchmarks/run_throughput.py
+```
+
+Results (CSV + JSON) are saved to `benchmarks/results/`. See
+[benchmarks/README.md](benchmarks/README.md) for the expanded locus set and
+what each file contains.
 
 ---
 

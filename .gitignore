@@ -138,3 +138,8 @@ paper/
 
 # graphify knowledge graph artifacts
 graphify-out/
+
+# Benchmark reference data: raw NCBI records are re-downloadable
+benchmarks/cache/
+benchmarks/results/
+benchmarks/__pycache__/

@@ -1,0 +1,1356 @@
+# Expanded scale-benchmark loci -- GENERATED, do not edit by hand.
+# Produced by expand_loci.py from the cached NCBI records.
+# Criteria: CDS with locus_tag, >= 400 nt, centred 300 nt window, A/C/G/T only, distinct 25-mer ratio >= 0.95.
+# Stratified by record, seed 20260101.
+
+loci:
+- id: NC_000913.3_b0035
+  accession: NC_000913.3
+  category: Bacterial Pathogen
+  organism: Escherichia coli str. K-12 substr. MG1655
+  gene: caiE
+  feature_type: CDS
+  match:
+    locus_tag: ^b0035$
+  length: 300
+- id: NC_000913.3_b0056
+  accession: NC_000913.3
+  category: Bacterial Pathogen
+  organism: Escherichia coli str. K-12 substr. MG1655
+  gene: yabP
+  feature_type: CDS
+  match:
+    locus_tag: ^b0056$
+  length: 300
+- id: NC_000913.3_b0217
+  accession: NC_000913.3
+  category: Bacterial Pathogen
+  organism: Escherichia coli str. K-12 substr. MG1655
+  gene: yafT
+  feature_type: CDS
+  match:
+    locus_tag: ^b0217$
+  length: 300
+- id: NC_000913.3_b0544
+  accession: NC_000913.3
+  category: Bacterial Pathogen
+  organism: Escherichia coli str. K-12 substr. MG1655
+  gene: ybcK
+  feature_type: CDS
+  match:
+    locus_tag: ^b0544$
+  length: 300
+- id: NC_000913.3_b0984
+  accession: NC_000913.3
+  category: Bacterial Pathogen
+  organism: Escherichia coli str. K-12 substr. MG1655
+  gene: gfcD
+  feature_type: CDS
+  match:
+    locus_tag: ^b0984$
+  length: 300
+- id: NC_000913.3_b1581
+  accession: NC_000913.3
+  category: Bacterial Pathogen
+  organism: Escherichia coli str. K-12 substr. MG1655
+  gene: rspA
+  feature_type: CDS
+  match:
+    locus_tag: ^b1581$
+  length: 300
+- id: NC_000913.3_b1694
+  accession: NC_000913.3
+  category: Bacterial Pathogen
+  organism: Escherichia coli str. K-12 substr. MG1655
+  gene: ydiF
+  feature_type: CDS
+  match:
+    locus_tag: ^b1694$
+  length: 300
+- id: NC_000913.3_b2867
+  accession: NC_000913.3
+  category: Bacterial Pathogen
+  organism: Escherichia coli str. K-12 substr. MG1655
+  gene: xdhB
+  feature_type: CDS
+  match:
+    locus_tag: ^b2867$
+  length: 300
+- id: NC_000913.3_b3966
+  accession: NC_000913.3
+  category: Bacterial Pathogen
+  organism: Escherichia coli str. K-12 substr. MG1655
+  gene: btuB
+  feature_type: CDS
+  match:
+    locus_tag: ^b3966$
+  length: 300
+- id: NC_000962.3_Rv0020c
+  accession: NC_000962.3
+  category: Bacterial Pathogen
+  organism: Mycobacterium tuberculosis H37Rv
+  gene: fhaA
+  feature_type: CDS
+  match:
+    locus_tag: ^Rv0020c$
+  length: 300
+- id: NC_000962.3_Rv0103c
+  accession: NC_000962.3
+  category: Bacterial Pathogen
+  organism: Mycobacterium tuberculosis H37Rv
+  gene: ctpB
+  feature_type: CDS
+  match:
+    locus_tag: ^Rv0103c$
+  length: 300
+- id: NC_000962.3_Rv0229c
+  accession: NC_000962.3
+  category: Bacterial Pathogen
+  organism: Mycobacterium tuberculosis H37Rv
+  gene: hypothetical protein
+  feature_type: CDS
+  match:
+    locus_tag: ^Rv0229c$
+  length: 300
+- id: NC_000962.3_Rv0711
+  accession: NC_000962.3
+  category: Bacterial Pathogen
+  organism: Mycobacterium tuberculosis H37Rv
+  gene: atsA
+  feature_type: CDS
+  match:
+    locus_tag: ^Rv0711$
+  length: 300
+- id: NC_000962.3_Rv0853c
+  accession: NC_000962.3
+  category: Bacterial Pathogen
+  organism: Mycobacterium tuberculosis H37Rv
+  gene: pdc
+  feature_type: CDS
+  match:
+    locus_tag: ^Rv0853c$
+  length: 300
+- id: NC_000962.3_Rv0858c
+  accession: NC_000962.3
+  category: Bacterial Pathogen
+  organism: Mycobacterium tuberculosis H37Rv
+  gene: dapC
+  feature_type: CDS
+  match:
+    locus_tag: ^Rv0858c$
+  length: 300
+- id: NC_000962.3_Rv1853
+  accession: NC_000962.3
+  category: Bacterial Pathogen
+  organism: Mycobacterium tuberculosis H37Rv
+  gene: ureD
+  feature_type: CDS
+  match:
+    locus_tag: ^Rv1853$
+  length: 300
+- id: NC_000962.3_Rv2201
+  accession: NC_000962.3
+  category: Bacterial Pathogen
+  organism: Mycobacterium tuberculosis H37Rv
+  gene: asnB
+  feature_type: CDS
+  match:
+    locus_tag: ^Rv2201$
+  length: 300
+- id: NC_000962.3_Rv3297
+  accession: NC_000962.3
+  category: Bacterial Pathogen
+  organism: Mycobacterium tuberculosis H37Rv
+  gene: nei
+  feature_type: CDS
+  match:
+    locus_tag: ^Rv3297$
+  length: 300
+- id: NC_000962.3_Rv3410c
+  accession: NC_000962.3
+  category: Bacterial Pathogen
+  organism: Mycobacterium tuberculosis H37Rv
+  gene: guaB3
+  feature_type: CDS
+  match:
+    locus_tag: ^Rv3410c$
+  length: 300
+- id: NC_000962.3_Rv3508
+  accession: NC_000962.3
+  category: Bacterial Pathogen
+  organism: Mycobacterium tuberculosis H37Rv
+  gene: PE_PGRS54
+  feature_type: CDS
+  match:
+    locus_tag: ^Rv3508$
+  length: 300
+- id: NC_001405.1_HAdVC_gp02
+  accession: NC_001405.1
+  category: DNA Virus / Zoonosis
+  organism: Human mastadenovirus C
+  gene: E1B
+  feature_type: CDS
+  match:
+    locus_tag: ^HAdVC_gp02$
+  length: 300
+- id: NC_001405.1_HAdVC_gp03
+  accession: NC_001405.1
+  category: DNA Virus / Zoonosis
+  organism: Human mastadenovirus C
+  gene: IX
+  feature_type: CDS
+  match:
+    locus_tag: ^HAdVC_gp03$
+  length: 300
+- id: NC_001405.1_HAdVC_gp06
+  accession: NC_001405.1
+  category: DNA Virus / Zoonosis
+  organism: Human mastadenovirus C
+  gene: L5
+  feature_type: CDS
+  match:
+    locus_tag: ^HAdVC_gp06$
+  length: 300
+- id: NC_001405.1_HAdVC_gp10
+  accession: NC_001405.1
+  category: DNA Virus / Zoonosis
+  organism: Human mastadenovirus C
+  gene: L1
+  feature_type: CDS
+  match:
+    locus_tag: ^HAdVC_gp10$
+  length: 300
+- id: NC_001405.1_HAdVC_gp14
+  accession: NC_001405.1
+  category: DNA Virus / Zoonosis
+  organism: Human mastadenovirus C
+  gene: E3A
+  feature_type: CDS
+  match:
+    locus_tag: ^HAdVC_gp14$
+  length: 300
+- id: NC_001474.2_DENV_gp1
+  accession: NC_001474.2
+  category: Vector-Borne RNA Virus
+  organism: dengue virus type 2
+  gene: POLY
+  feature_type: CDS
+  match:
+    locus_tag: ^DENV_gp1$
+  length: 300
+- id: NC_001475.2_DV3_gp1
+  accession: NC_001475.2
+  category: Vector-Borne RNA Virus
+  organism: dengue virus type 3
+  gene: POLY
+  feature_type: CDS
+  match:
+    locus_tag: ^DV3_gp1$
+  length: 300
+- id: NC_001477.1_DV1_gp1
+  accession: NC_001477.1
+  category: Vector-Borne RNA Virus
+  organism: dengue virus type 1
+  gene: POLY
+  feature_type: CDS
+  match:
+    locus_tag: ^DV1_gp1$
+  length: 300
+- id: NC_001498.1_MeVgp2
+  accession: NC_001498.1
+  category: Respiratory RNA Virus
+  organism: Measles morbillivirus
+  gene: P/V/C
+  feature_type: CDS
+  match:
+    locus_tag: ^MeVgp2$
+  length: 300
+- id: NC_001498.1_MeVgp3
+  accession: NC_001498.1
+  category: Respiratory RNA Virus
+  organism: Measles morbillivirus
+  gene: M
+  feature_type: CDS
+  match:
+    locus_tag: ^MeVgp3$
+  length: 300
+- id: NC_001498.1_MeVgp4
+  accession: NC_001498.1
+  category: Respiratory RNA Virus
+  organism: Measles morbillivirus
+  gene: F
+  feature_type: CDS
+  match:
+    locus_tag: ^MeVgp4$
+  length: 300
+- id: NC_001498.1_MeVgp5
+  accession: NC_001498.1
+  category: Respiratory RNA Virus
+  organism: Measles morbillivirus
+  gene: H
+  feature_type: CDS
+  match:
+    locus_tag: ^MeVgp5$
+  length: 300
+- id: NC_001498.1_MeVgp6
+  accession: NC_001498.1
+  category: Respiratory RNA Virus
+  organism: Measles morbillivirus
+  gene: L
+  feature_type: CDS
+  match:
+    locus_tag: ^MeVgp6$
+  length: 300
+- id: NC_001526.4_HpV16gp1
+  accession: NC_001526.4
+  category: DNA Virus / Zoonosis
+  organism: Human papillomavirus 16
+  gene: E6
+  feature_type: CDS
+  match:
+    locus_tag: ^HpV16gp1$
+  length: 300
+- id: NC_001526.4_HpV16gp3
+  accession: NC_001526.4
+  category: DNA Virus / Zoonosis
+  organism: Human papillomavirus 16
+  gene: E1
+  feature_type: CDS
+  match:
+    locus_tag: ^HpV16gp3$
+  length: 300
+- id: NC_001526.4_HpV16gp4
+  accession: NC_001526.4
+  category: DNA Virus / Zoonosis
+  organism: Human papillomavirus 16
+  gene: E2
+  feature_type: CDS
+  match:
+    locus_tag: ^HpV16gp4$
+  length: 300
+- id: NC_001526.4_HpV16gp7
+  accession: NC_001526.4
+  category: DNA Virus / Zoonosis
+  organism: Human papillomavirus 16
+  gene: L2
+  feature_type: CDS
+  match:
+    locus_tag: ^HpV16gp7$
+  length: 300
+- id: NC_001526.4_HpV16gp8
+  accession: NC_001526.4
+  category: DNA Virus / Zoonosis
+  organism: Human papillomavirus 16
+  gene: L1
+  feature_type: CDS
+  match:
+    locus_tag: ^HpV16gp8$
+  length: 300
+- id: NC_001608.3_MARV_gp3
+  accession: NC_001608.3
+  category: Vector-Borne RNA Virus
+  organism: Orthomarburgvirus marburgense
+  gene: VP40
+  feature_type: CDS
+  match:
+    locus_tag: ^MARV_gp3$
+  length: 300
+- id: NC_001608.3_MARV_gp4
+  accession: NC_001608.3
+  category: Vector-Borne RNA Virus
+  organism: Orthomarburgvirus marburgense
+  gene: GP
+  feature_type: CDS
+  match:
+    locus_tag: ^MARV_gp4$
+  length: 300
+- id: NC_001608.3_MARV_gp5
+  accession: NC_001608.3
+  category: Vector-Borne RNA Virus
+  organism: Orthomarburgvirus marburgense
+  gene: VP30
+  feature_type: CDS
+  match:
+    locus_tag: ^MARV_gp5$
+  length: 300
+- id: NC_001608.3_MARV_gp6
+  accession: NC_001608.3
+  category: Vector-Borne RNA Virus
+  organism: Orthomarburgvirus marburgense
+  gene: VP24
+  feature_type: CDS
+  match:
+    locus_tag: ^MARV_gp6$
+  length: 300
+- id: NC_001608.3_MARV_gp7
+  accession: NC_001608.3
+  category: Vector-Borne RNA Virus
+  organism: Orthomarburgvirus marburgense
+  gene: L
+  feature_type: CDS
+  match:
+    locus_tag: ^MARV_gp7$
+  length: 300
+- id: NC_001617.1_HRV89gp1
+  accession: NC_001617.1
+  category: Respiratory RNA Virus
+  organism: Rhinovirus A
+  gene: genome polyprotein
+  feature_type: CDS
+  match:
+    locus_tag: ^HRV89gp1$
+  length: 300
+- id: NC_001781.1_HRSVgp01
+  accession: NC_001781.1
+  category: Respiratory RNA Virus
+  organism: human respiratory syncytial virus
+  gene: NS1
+  feature_type: CDS
+  match:
+    locus_tag: ^HRSVgp01$
+  length: 300
+- id: NC_001781.1_HRSVgp05
+  accession: NC_001781.1
+  category: Respiratory RNA Virus
+  organism: human respiratory syncytial virus
+  gene: M
+  feature_type: CDS
+  match:
+    locus_tag: ^HRSVgp05$
+  length: 300
+- id: NC_001781.1_HRSVgp07
+  accession: NC_001781.1
+  category: Respiratory RNA Virus
+  organism: human respiratory syncytial virus
+  gene: G
+  feature_type: CDS
+  match:
+    locus_tag: ^HRSVgp07$
+  length: 300
+- id: NC_001781.1_HRSVgp08
+  accession: NC_001781.1
+  category: Respiratory RNA Virus
+  organism: human respiratory syncytial virus
+  gene: F
+  feature_type: CDS
+  match:
+    locus_tag: ^HRSVgp08$
+  length: 300
+- id: NC_001781.1_HRSVgp09
+  accession: NC_001781.1
+  category: Respiratory RNA Virus
+  organism: human respiratory syncytial virus
+  gene: M2
+  feature_type: CDS
+  match:
+    locus_tag: ^HRSVgp09$
+  length: 300
+- id: NC_001806.2_HHV1gp00p02
+  accession: NC_001806.2
+  category: DNA Virus / Zoonosis
+  organism: Human alphaherpesvirus 1
+  gene: US10
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV1gp00p02$
+  length: 300
+- id: NC_001806.2_HHV1gp00p06
+  accession: NC_001806.2
+  category: DNA Virus / Zoonosis
+  organism: Human alphaherpesvirus 1
+  gene: US8A
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV1gp00p06$
+  length: 300
+- id: NC_001806.2_HHV1gp00p12
+  accession: NC_001806.2
+  category: DNA Virus / Zoonosis
+  organism: Human alphaherpesvirus 1
+  gene: US3
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV1gp00p12$
+  length: 300
+- id: NC_001806.2_HHV1gp00p60
+  accession: NC_001806.2
+  category: DNA Virus / Zoonosis
+  organism: Human alphaherpesvirus 1
+  gene: UL17
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV1gp00p60$
+  length: 300
+- id: NC_001806.2_HHV1gp00p67
+  accession: NC_001806.2
+  category: DNA Virus / Zoonosis
+  organism: Human alphaherpesvirus 1
+  gene: UL8
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV1gp00p67$
+  length: 300
+- id: NC_002016.1_FLUAVs7gp1
+  accession: NC_002016.1
+  category: Respiratory RNA Virus
+  organism: Influenza A virus (A/Puerto Rico/8/1934(H1N1))
+  gene: M1
+  feature_type: CDS
+  match:
+    locus_tag: ^FLUAVs7gp1$
+  length: 300
+- id: NC_002204.1_FLUBVsRNA-1gp1
+  accession: NC_002204.1
+  category: Expanded
+  organism: Influenza B virus (B/Lee/1940)
+  gene: PB1
+  feature_type: CDS
+  match:
+    locus_tag: ^FLUBVsRNA-1gp1$
+  length: 300
+- id: NC_002207.1_FLUBVsRNA-4gp1
+  accession: NC_002207.1
+  category: Respiratory RNA Virus
+  organism: Influenza B virus (B/Lee/1940)
+  gene: HA
+  feature_type: CDS
+  match:
+    locus_tag: ^FLUBVsRNA-4gp1$
+  length: 300
+- id: NC_002516.2_PA0054
+  accession: NC_002516.2
+  category: Bacterial Pathogen
+  organism: Pseudomonas aeruginosa PAO1
+  gene: RNA 2'-phosphotransferase-like protein
+  feature_type: CDS
+  match:
+    locus_tag: ^PA0054$
+  length: 300
+- id: NC_002516.2_PA0299
+  accession: NC_002516.2
+  category: Bacterial Pathogen
+  organism: Pseudomonas aeruginosa PAO1
+  gene: spuC
+  feature_type: CDS
+  match:
+    locus_tag: ^PA0299$
+  length: 300
+- id: NC_002516.2_PA0341
+  accession: NC_002516.2
+  category: Bacterial Pathogen
+  organism: Pseudomonas aeruginosa PAO1
+  gene: lgt
+  feature_type: CDS
+  match:
+    locus_tag: ^PA0341$
+  length: 300
+- id: NC_002516.2_PA0404
+  accession: NC_002516.2
+  category: Bacterial Pathogen
+  organism: Pseudomonas aeruginosa PAO1
+  gene: Holliday junction resolvase
+  feature_type: CDS
+  match:
+    locus_tag: ^PA0404$
+  length: 300
+- id: NC_002516.2_PA0694
+  accession: NC_002516.2
+  category: Bacterial Pathogen
+  organism: Pseudomonas aeruginosa PAO1
+  gene: exbD2
+  feature_type: CDS
+  match:
+    locus_tag: ^PA0694$
+  length: 300
+- id: NC_002516.2_PA1226
+  accession: NC_002516.2
+  category: Bacterial Pathogen
+  organism: Pseudomonas aeruginosa PAO1
+  gene: transcriptional regulator
+  feature_type: CDS
+  match:
+    locus_tag: ^PA1226$
+  length: 300
+- id: NC_002516.2_PA1509
+  accession: NC_002516.2
+  category: Bacterial Pathogen
+  organism: Pseudomonas aeruginosa PAO1
+  gene: hypothetical protein
+  feature_type: CDS
+  match:
+    locus_tag: ^PA1509$
+  length: 300
+- id: NC_002516.2_PA1565
+  accession: NC_002516.2
+  category: Bacterial Pathogen
+  organism: Pseudomonas aeruginosa PAO1
+  gene: oxidoreductase
+  feature_type: CDS
+  match:
+    locus_tag: ^PA1565$
+  length: 300
+- id: NC_002516.2_PA1587
+  accession: NC_002516.2
+  category: Bacterial Pathogen
+  organism: Pseudomonas aeruginosa PAO1
+  gene: lpdG
+  feature_type: CDS
+  match:
+    locus_tag: ^PA1587$
+  length: 300
+- id: NC_002516.2_PA2160
+  accession: NC_002516.2
+  category: Bacterial Pathogen
+  organism: Pseudomonas aeruginosa PAO1
+  gene: glycosyl hydrolase
+  feature_type: CDS
+  match:
+    locus_tag: ^PA2160$
+  length: 300
+- id: NC_002516.2_PA2807
+  accession: NC_002516.2
+  category: Bacterial Pathogen
+  organism: Pseudomonas aeruginosa PAO1
+  gene: hypothetical protein
+  feature_type: CDS
+  match:
+    locus_tag: ^PA2807$
+  length: 300
+- id: NC_002516.2_PA3125
+  accession: NC_002516.2
+  category: Bacterial Pathogen
+  organism: Pseudomonas aeruginosa PAO1
+  gene: hypothetical protein
+  feature_type: CDS
+  match:
+    locus_tag: ^PA3125$
+  length: 300
+- id: NC_002516.2_PA3213
+  accession: NC_002516.2
+  category: Bacterial Pathogen
+  organism: Pseudomonas aeruginosa PAO1
+  gene: hypothetical protein
+  feature_type: CDS
+  match:
+    locus_tag: ^PA3213$
+  length: 300
+- id: NC_002516.2_PA3508
+  accession: NC_002516.2
+  category: Bacterial Pathogen
+  organism: Pseudomonas aeruginosa PAO1
+  gene: transcriptional regulator
+  feature_type: CDS
+  match:
+    locus_tag: ^PA3508$
+  length: 300
+- id: NC_002516.2_PA3758
+  accession: NC_002516.2
+  category: Bacterial Pathogen
+  organism: Pseudomonas aeruginosa PAO1
+  gene: N-acetylglucosamine-6-phosphate deacetylase
+  feature_type: CDS
+  match:
+    locus_tag: ^PA3758$
+  length: 300
+- id: NC_002549.1_ZEBOVgp1
+  accession: NC_002549.1
+  category: Vector-Borne RNA Virus
+  organism: Zaire ebolavirus
+  gene: NP
+  feature_type: CDS
+  match:
+    locus_tag: ^ZEBOVgp1$
+  length: 300
+- id: NC_002549.1_ZEBOVgp2
+  accession: NC_002549.1
+  category: Vector-Borne RNA Virus
+  organism: Zaire ebolavirus
+  gene: VP35
+  feature_type: CDS
+  match:
+    locus_tag: ^ZEBOVgp2$
+  length: 300
+- id: NC_002549.1_ZEBOVgp3
+  accession: NC_002549.1
+  category: Vector-Borne RNA Virus
+  organism: Zaire ebolavirus
+  gene: VP40
+  feature_type: CDS
+  match:
+    locus_tag: ^ZEBOVgp3$
+  length: 300
+- id: NC_002549.1_ZEBOVgp6
+  accession: NC_002549.1
+  category: Vector-Borne RNA Virus
+  organism: Zaire ebolavirus
+  gene: VP24
+  feature_type: CDS
+  match:
+    locus_tag: ^ZEBOVgp6$
+  length: 300
+- id: NC_002549.1_ZEBOVgp7
+  accession: NC_002549.1
+  category: Vector-Borne RNA Virus
+  organism: Zaire ebolavirus
+  gene: L
+  feature_type: CDS
+  match:
+    locus_tag: ^ZEBOVgp7$
+  length: 300
+- id: NC_003197.2_STM0007
+  accession: NC_003197.2
+  category: Bacterial Pathogen
+  organism: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
+  gene: talB
+  feature_type: CDS
+  match:
+    locus_tag: ^STM0007$
+  length: 300
+- id: NC_003197.2_STM1051
+  accession: NC_003197.2
+  category: Bacterial Pathogen
+  organism: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
+  gene: sseI
+  feature_type: CDS
+  match:
+    locus_tag: ^STM1051$
+  length: 300
+- id: NC_003197.2_STM1168
+  accession: NC_003197.2
+  category: Bacterial Pathogen
+  organism: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
+  gene: yceH
+  feature_type: CDS
+  match:
+    locus_tag: ^STM1168$
+  length: 300
+- id: NC_003197.2_STM1264
+  accession: NC_003197.2
+  category: Bacterial Pathogen
+  organism: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
+  gene: aadA
+  feature_type: CDS
+  match:
+    locus_tag: ^STM1264$
+  length: 300
+- id: NC_003197.2_STM1693
+  accession: NC_003197.2
+  category: Bacterial Pathogen
+  organism: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
+  gene: sapB
+  feature_type: CDS
+  match:
+    locus_tag: ^STM1693$
+  length: 300
+- id: NC_003197.2_STM2007
+  accession: NC_003197.2
+  category: Bacterial Pathogen
+  organism: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
+  gene: putative TPR repeat protein
+  feature_type: CDS
+  match:
+    locus_tag: ^STM2007$
+  length: 300
+- id: NC_003197.2_STM2332
+  accession: NC_003197.2
+  category: Bacterial Pathogen
+  organism: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
+  gene: putative hydrolase of HD superfamily
+  feature_type: CDS
+  match:
+    locus_tag: ^STM2332$
+  length: 300
+- id: NC_003197.2_STM3596
+  accession: NC_003197.2
+  category: Bacterial Pathogen
+  organism: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
+  gene: yhiR
+  feature_type: CDS
+  match:
+    locus_tag: ^STM3596$
+  length: 300
+- id: NC_003197.2_STM3766
+  accession: NC_003197.2
+  category: Bacterial Pathogen
+  organism: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
+  gene: putative cytoplasmic protein
+  feature_type: CDS
+  match:
+    locus_tag: ^STM3766$
+  length: 300
+- id: NC_003197.2_STM4403
+  accession: NC_003197.2
+  category: Bacterial Pathogen
+  organism: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
+  gene: cpdB
+  feature_type: CDS
+  match:
+    locus_tag: ^STM4403$
+  length: 300
+- id: NC_003197.2_STM4438
+  accession: NC_003197.2
+  category: Bacterial Pathogen
+  organism: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
+  gene: pmbA
+  feature_type: CDS
+  match:
+    locus_tag: ^STM4438$
+  length: 300
+- id: NC_003197.2_STM4509
+  accession: NC_003197.2
+  category: Bacterial Pathogen
+  organism: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
+  gene: putative cytoplasmic protein
+  feature_type: CDS
+  match:
+    locus_tag: ^STM4509$
+  length: 300
+- id: NC_003977.2_HBVgp2
+  accession: NC_003977.2
+  category: DNA Virus / Zoonosis
+  organism: Hepatitis B virus
+  gene: S
+  feature_type: CDS
+  match:
+    locus_tag: ^HBVgp2$
+  length: 300
+- id: NC_003977.2_HBVgp3
+  accession: NC_003977.2
+  category: DNA Virus / Zoonosis
+  organism: Hepatitis B virus
+  gene: X
+  feature_type: CDS
+  match:
+    locus_tag: ^HBVgp3$
+  length: 300
+- id: NC_003977.2_HBVgp4
+  accession: NC_003977.2
+  category: DNA Virus / Zoonosis
+  organism: Hepatitis B virus
+  gene: C
+  feature_type: CDS
+  match:
+    locus_tag: ^HBVgp4$
+  length: 300
+- id: NC_004162.2_CHIKVgp1
+  accession: NC_004162.2
+  category: Vector-Borne RNA Virus
+  organism: Chikungunya virus
+  gene: nonstructural polyprotein
+  feature_type: CDS
+  match:
+    locus_tag: ^CHIKVgp1$
+  length: 300
+- id: NC_004162.2_CHIKVgp2
+  accession: NC_004162.2
+  category: Vector-Borne RNA Virus
+  organism: Chikungunya virus
+  gene: structural polyprotein
+  feature_type: CDS
+  match:
+    locus_tag: ^CHIKVgp2$
+  length: 300
+- id: NC_006273.2_HHV5wtgp037
+  accession: NC_006273.2
+  category: DNA Virus / Zoonosis
+  organism: Human betaherpesvirus 5
+  gene: UL32
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV5wtgp037$
+  length: 300
+- id: NC_006273.2_HHV5wtgp043
+  accession: NC_006273.2
+  category: DNA Virus / Zoonosis
+  organism: Human betaherpesvirus 5
+  gene: UL38
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV5wtgp043$
+  length: 300
+- id: NC_006273.2_HHV5wtgp094
+  accession: NC_006273.2
+  category: DNA Virus / Zoonosis
+  organism: Human betaherpesvirus 5
+  gene: UL102
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV5wtgp094$
+  length: 300
+- id: NC_006273.2_HHV5wtgp116
+  accession: NC_006273.2
+  category: DNA Virus / Zoonosis
+  organism: Human betaherpesvirus 5
+  gene: UL147
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV5wtgp116$
+  length: 300
+- id: NC_006273.2_HHV5wtgp135
+  accession: NC_006273.2
+  category: DNA Virus / Zoonosis
+  organism: Human betaherpesvirus 5
+  gene: US2
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV5wtgp135$
+  length: 300
+- id: NC_006273.2_HHV5wtgp141
+  accession: NC_006273.2
+  category: DNA Virus / Zoonosis
+  organism: Human betaherpesvirus 5
+  gene: US10
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV5wtgp141$
+  length: 300
+- id: NC_007605.1_HHV4_BALF5
+  accession: NC_007605.1
+  category: DNA Virus / Zoonosis
+  organism: Human gammaherpesvirus 4
+  gene: BALF5
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV4_BALF5$
+  length: 300
+- id: NC_007605.1_HHV4_BFRF2
+  accession: NC_007605.1
+  category: DNA Virus / Zoonosis
+  organism: Human gammaherpesvirus 4
+  gene: BFRF2
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV4_BFRF2$
+  length: 300
+- id: NC_007605.1_HHV4_BWRF1.1
+  accession: NC_007605.1
+  category: DNA Virus / Zoonosis
+  organism: Human gammaherpesvirus 4
+  gene: BWRF1
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV4_BWRF1.1$
+  length: 300
+- id: NC_007605.1_HHV4_BcLF1
+  accession: NC_007605.1
+  category: DNA Virus / Zoonosis
+  organism: Human gammaherpesvirus 4
+  gene: BcLF1
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV4_BcLF1$
+  length: 300
+- id: NC_007605.1_HHV4_LF1
+  accession: NC_007605.1
+  category: DNA Virus / Zoonosis
+  organism: Human gammaherpesvirus 4
+  gene: LF1
+  feature_type: CDS
+  match:
+    locus_tag: ^HHV4_LF1$
+  length: 300
+- id: NC_007793.1_SAUSA300_RS02935
+  accession: NC_007793.1
+  category: Bacterial Pathogen
+  organism: Staphylococcus aureus subsp. aureus USA300_FPR3757
+  gene: sdgB
+  feature_type: CDS
+  match:
+    locus_tag: ^SAUSA300_RS02935$
+  length: 300
+- id: NC_007793.1_SAUSA300_RS03830
+  accession: NC_007793.1
+  category: Bacterial Pathogen
+  organism: Staphylococcus aureus subsp. aureus USA300_FPR3757
+  gene: queF
+  feature_type: CDS
+  match:
+    locus_tag: ^SAUSA300_RS03830$
+  length: 300
+- id: NC_007793.1_SAUSA300_RS04120
+  accession: NC_007793.1
+  category: Bacterial Pathogen
+  organism: Staphylococcus aureus subsp. aureus USA300_FPR3757
+  gene: rnr
+  feature_type: CDS
+  match:
+    locus_tag: ^SAUSA300_RS04120$
+  length: 300
+- id: NC_007793.1_SAUSA300_RS04655
+  accession: NC_007793.1
+  category: Bacterial Pathogen
+  organism: Staphylococcus aureus subsp. aureus USA300_FPR3757
+  gene: glycerophosphodiester phosphodiesterase
+  feature_type: CDS
+  match:
+    locus_tag: ^SAUSA300_RS04655$
+  length: 300
+- id: NC_007793.1_SAUSA300_RS04920
+  accession: NC_007793.1
+  category: Bacterial Pathogen
+  organism: Staphylococcus aureus subsp. aureus USA300_FPR3757
+  gene: esterase family protein
+  feature_type: CDS
+  match:
+    locus_tag: ^SAUSA300_RS04920$
+  length: 300
+- id: NC_007793.1_SAUSA300_RS05315
+  accession: NC_007793.1
+  category: Bacterial Pathogen
+  organism: Staphylococcus aureus subsp. aureus USA300_FPR3757
+  gene: potassium channel family protein
+  feature_type: CDS
+  match:
+    locus_tag: ^SAUSA300_RS05315$
+  length: 300
+- id: NC_007793.1_SAUSA300_RS09215
+  accession: NC_007793.1
+  category: Bacterial Pathogen
+  organism: Staphylococcus aureus subsp. aureus USA300_FPR3757
+  gene: murC
+  feature_type: CDS
+  match:
+    locus_tag: ^SAUSA300_RS09215$
+  length: 300
+- id: NC_007793.1_SAUSA300_RS12285
+  accession: NC_007793.1
+  category: Bacterial Pathogen
+  organism: Staphylococcus aureus subsp. aureus USA300_FPR3757
+  gene: glp
+  feature_type: CDS
+  match:
+    locus_tag: ^SAUSA300_RS12285$
+  length: 300
+- id: NC_007793.1_SAUSA300_RS12840
+  accession: NC_007793.1
+  category: Bacterial Pathogen
+  organism: Staphylococcus aureus subsp. aureus USA300_FPR3757
+  gene: magnesium transporter CorA family protein
+  feature_type: CDS
+  match:
+    locus_tag: ^SAUSA300_RS12840$
+  length: 300
+- id: NC_007793.1_SAUSA300_RS13405
+  accession: NC_007793.1
+  category: Bacterial Pathogen
+  organism: Staphylococcus aureus subsp. aureus USA300_FPR3757
+  gene: DUF1433 domain-containing protein
+  feature_type: CDS
+  match:
+    locus_tag: ^SAUSA300_RS13405$
+  length: 300
+- id: NC_007793.1_SAUSA300_RS13560
+  accession: NC_007793.1
+  category: Bacterial Pathogen
+  organism: Staphylococcus aureus subsp. aureus USA300_FPR3757
+  gene: MerR family transcriptional regulator
+  feature_type: CDS
+  match:
+    locus_tag: ^SAUSA300_RS13560$
+  length: 300
+- id: NC_007793.1_SAUSA300_RS13905
+  accession: NC_007793.1
+  category: Bacterial Pathogen
+  organism: Staphylococcus aureus subsp. aureus USA300_FPR3757
+  gene: acyltransferase family protein
+  feature_type: CDS
+  match:
+    locus_tag: ^SAUSA300_RS13905$
+  length: 300
+- id: NC_012532.1_ZIKV_gp1
+  accession: NC_012532.1
+  category: Vector-Borne RNA Virus
+  organism: Zika virus
+  gene: POLY
+  feature_type: CDS
+  match:
+    locus_tag: ^ZIKV_gp1$
+  length: 300
+- id: NC_016845.1_KPHS_01560
+  accession: NC_016845.1
+  category: Bacterial Pathogen
+  organism: Klebsiella pneumoniae subsp. pneumoniae HS11286
+  gene: flavin mononucleotide phosphatase
+  feature_type: CDS
+  match:
+    locus_tag: ^KPHS_01560$
+  length: 300
+- id: NC_016845.1_KPHS_10750
+  accession: NC_016845.1
+  category: Bacterial Pathogen
+  organism: Klebsiella pneumoniae subsp. pneumoniae HS11286
+  gene: putative NAGC-like transcriptional regulator
+  feature_type: CDS
+  match:
+    locus_tag: ^KPHS_10750$
+  length: 300
+- id: NC_016845.1_KPHS_10930
+  accession: NC_016845.1
+  category: Bacterial Pathogen
+  organism: Klebsiella pneumoniae subsp. pneumoniae HS11286
+  gene: putative thiol-alkyl hydroperoxide reductase
+  feature_type: CDS
+  match:
+    locus_tag: ^KPHS_10930$
+  length: 300
+- id: NC_016845.1_KPHS_22060
+  accession: NC_016845.1
+  category: Bacterial Pathogen
+  organism: Klebsiella pneumoniae subsp. pneumoniae HS11286
+  gene: putative amino acid amidohydrolase
+  feature_type: CDS
+  match:
+    locus_tag: ^KPHS_22060$
+  length: 300
+- id: NC_016845.1_KPHS_26460
+  accession: NC_016845.1
+  category: Bacterial Pathogen
+  organism: Klebsiella pneumoniae subsp. pneumoniae HS11286
+  gene: DeoR transcriptional regulator
+  feature_type: CDS
+  match:
+    locus_tag: ^KPHS_26460$
+  length: 300
+- id: NC_016845.1_KPHS_31930
+  accession: NC_016845.1
+  category: Bacterial Pathogen
+  organism: Klebsiella pneumoniae subsp. pneumoniae HS11286
+  gene: YchE family NAAT transporter
+  feature_type: CDS
+  match:
+    locus_tag: ^KPHS_31930$
+  length: 300
+- id: NC_016845.1_KPHS_32140
+  accession: NC_016845.1
+  category: Bacterial Pathogen
+  organism: Klebsiella pneumoniae subsp. pneumoniae HS11286
+  gene: YchO/YchP family invasin
+  feature_type: CDS
+  match:
+    locus_tag: ^KPHS_32140$
+  length: 300
+- id: NC_016845.1_KPHS_32470
+  accession: NC_016845.1
+  category: Bacterial Pathogen
+  organism: Klebsiella pneumoniae subsp. pneumoniae HS11286
+  gene: type VI secretion system lipoprotein TssJ
+  feature_type: CDS
+  match:
+    locus_tag: ^KPHS_32470$
+  length: 300
+- id: NC_016845.1_KPHS_41210
+  accession: NC_016845.1
+  category: Bacterial Pathogen
+  organism: Klebsiella pneumoniae subsp. pneumoniae HS11286
+  gene: electron transport protein HydN
+  feature_type: CDS
+  match:
+    locus_tag: ^KPHS_41210$
+  length: 300
+- id: NC_016845.1_KPHS_48870
+  accession: NC_016845.1
+  category: Bacterial Pathogen
+  organism: Klebsiella pneumoniae subsp. pneumoniae HS11286
+  gene: glutathione-regulated potassium-efflux system ancillary prot
+  feature_type: CDS
+  match:
+    locus_tag: ^KPHS_48870$
+  length: 300
+- id: NC_016845.1_KPHS_51310
+  accession: NC_016845.1
+  category: Bacterial Pathogen
+  organism: Klebsiella pneumoniae subsp. pneumoniae HS11286
+  gene: heptosyl III transferase
+  feature_type: CDS
+  match:
+    locus_tag: ^KPHS_51310$
+  length: 300
+- id: NC_016845.1_KPHS_52740
+  accession: NC_016845.1
+  category: Bacterial Pathogen
+  organism: Klebsiella pneumoniae subsp. pneumoniae HS11286
+  gene: sugar phosphatase
+  feature_type: CDS
+  match:
+    locus_tag: ^KPHS_52740$
+  length: 300
+- id: NC_038235.1_DZD21_gp01
+  accession: NC_038235.1
+  category: Respiratory RNA Virus
+  organism: human respiratory syncytial virus
+  gene: NS1
+  feature_type: CDS
+  match:
+    locus_tag: ^DZD21_gp01$
+  length: 300
+- id: NC_038235.1_DZD21_gp03
+  accession: NC_038235.1
+  category: Respiratory RNA Virus
+  organism: human respiratory syncytial virus
+  gene: N
+  feature_type: CDS
+  match:
+    locus_tag: ^DZD21_gp03$
+  length: 300
+- id: NC_038235.1_DZD21_gp04
+  accession: NC_038235.1
+  category: Respiratory RNA Virus
+  organism: human respiratory syncytial virus
+  gene: P
+  feature_type: CDS
+  match:
+    locus_tag: ^DZD21_gp04$
+  length: 300
+- id: NC_038235.1_DZD21_gp07
+  accession: NC_038235.1
+  category: Respiratory RNA Virus
+  organism: human respiratory syncytial virus
+  gene: G
+  feature_type: CDS
+  match:
+    locus_tag: ^DZD21_gp07$
+  length: 300
+- id: NC_038235.1_DZD21_gp09
+  accession: NC_038235.1
+  category: Respiratory RNA Virus
+  organism: human respiratory syncytial virus
+  gene: M2
+  feature_type: CDS
+  match:
+    locus_tag: ^DZD21_gp09$
+  length: 300
+- id: NC_039199.1_D1Y22_gp2
+  accession: NC_039199.1
+  category: Respiratory RNA Virus
+  organism: human metapneumovirus
+  gene: P
+  feature_type: CDS
+  match:
+    locus_tag: ^D1Y22_gp2$
+  length: 300
+- id: NC_039199.1_D1Y22_gp4
+  accession: NC_039199.1
+  category: Respiratory RNA Virus
+  organism: human metapneumovirus
+  gene: F
+  feature_type: CDS
+  match:
+    locus_tag: ^D1Y22_gp4$
+  length: 300
+- id: NC_039199.1_D1Y22_gp6
+  accession: NC_039199.1
+  category: Respiratory RNA Virus
+  organism: human metapneumovirus
+  gene: SH
+  feature_type: CDS
+  match:
+    locus_tag: ^D1Y22_gp6$
+  length: 300
+- id: NC_039199.1_D1Y22_gp7
+  accession: NC_039199.1
+  category: Respiratory RNA Virus
+  organism: human metapneumovirus
+  gene: G
+  feature_type: CDS
+  match:
+    locus_tag: ^D1Y22_gp7$
+  length: 300
+- id: NC_039199.1_D1Y22_gp8
+  accession: NC_039199.1
+  category: Respiratory RNA Virus
+  organism: human metapneumovirus
+  gene: L
+  feature_type: CDS
+  match:
+    locus_tag: ^D1Y22_gp8$
+  length: 300
+- id: NC_045512.2_GU280_gp01
+  accession: NC_045512.2
+  category: Respiratory RNA Virus
+  organism: Severe acute respiratory syndrome coronavirus 2
+  gene: ORF1ab
+  feature_type: CDS
+  match:
+    locus_tag: ^GU280_gp01$
+  length: 300
+- id: NC_045512.2_GU280_gp02
+  accession: NC_045512.2
+  category: Respiratory RNA Virus
+  organism: Severe acute respiratory syndrome coronavirus 2
+  gene: S
+  feature_type: CDS
+  match:
+    locus_tag: ^GU280_gp02$
+  length: 300
+- id: NC_045512.2_GU280_gp03
+  accession: NC_045512.2
+  category: Respiratory RNA Virus
+  organism: Severe acute respiratory syndrome coronavirus 2
+  gene: ORF3a
+  feature_type: CDS
+  match:
+    locus_tag: ^GU280_gp03$
+  length: 300
+- id: NC_045512.2_GU280_gp05
+  accession: NC_045512.2
+  category: Respiratory RNA Virus
+  organism: Severe acute respiratory syndrome coronavirus 2
+  gene: M
+  feature_type: CDS
+  match:
+    locus_tag: ^GU280_gp05$
+  length: 300
+- id: NC_045512.2_GU280_gp10
+  accession: NC_045512.2
+  category: Respiratory RNA Virus
+  organism: Severe acute respiratory syndrome coronavirus 2
+  gene: N
+  feature_type: CDS
+  match:
+    locus_tag: ^GU280_gp10$
+  length: 300
+- id: NC_063383.1_NBT03_gp023
+  accession: NC_063383.1
+  category: DNA Virus / Zoonosis
+  organism: Monkeypox virus
+  gene: OPG043
+  feature_type: CDS
+  match:
+    locus_tag: ^NBT03_gp023$
+  length: 300
+- id: NC_063383.1_NBT03_gp074
+  accession: NC_063383.1
+  category: DNA Virus / Zoonosis
+  organism: Monkeypox virus
+  gene: OPG095
+  feature_type: CDS
+  match:
+    locus_tag: ^NBT03_gp074$
+  length: 300
+- id: NC_063383.1_NBT03_gp079
+  accession: NC_063383.1
+  category: DNA Virus / Zoonosis
+  organism: Monkeypox virus
+  gene: OPG100
+  feature_type: CDS
+  match:
+    locus_tag: ^NBT03_gp079$
+  length: 300
+- id: NC_063383.1_NBT03_gp097
+  accession: NC_063383.1
+  category: DNA Virus / Zoonosis
+  organism: Monkeypox virus
+  gene: OPG118
+  feature_type: CDS
+  match:
+    locus_tag: ^NBT03_gp097$
+  length: 300
+- id: NC_063383.1_NBT03_gp155
+  accession: NC_063383.1
+  category: DNA Virus / Zoonosis
+  organism: Monkeypox virus
+  gene: OPG181
+  feature_type: CDS
+  match:
+    locus_tag: ^NBT03_gp155$
+  length: 300

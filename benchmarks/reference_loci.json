@@ -1,0 +1,1144 @@
+{
+  "generated_utc": "2026-11-05T04:33:33+00:00",
+  "entrez_tool": "primerlab-genomic-benchmark",
+  "spec_sha256": "d947843741c45f748208b7337e80e81b848623d09f538bb52fb151b9c55db555",
+  "resolved_count": 36,
+  "failed_count": 0,
+  "failures": [],
+  "loci": [
+    {
+      "id": "SARS-CoV-2_N_Gene",
+      "accession_requested": "NC_045512.2",
+      "accession_retrieved": "NC_045512.2",
+      "record_description": "Severe acute respiratory syndrome coronavirus 2 isolate Wuhan-Hu-1, complete genome",
+      "record_length_nt": 29903,
+      "organism": "Severe acute respiratory syndrome coronavirus 2",
+      "category": "Respiratory RNA Virus",
+      "gene_label": "Nucleocapsid (N)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "CTTCCTCAAGGAACAACATTGCCAAAAGGCTTCTACGCAGAAGGGAGCAGAGGCGGCAGTCAAGCCTCTTCTCGTTCCTCATCACGTAGTCGCAACAGTTCAAGAAATTCAACTCCAGGCAGCAGTAGGGGAACTTCTCCTGCTAGAATGGCTGGCAATGGCGGTGATGCTGCTCTTGCTTTGCTGCTGCTTGACAGATTGAACCAGCTTGAGAGCAAAATGTCTGGTAAAGGCCAACAACAACAAGGCCAAACTGTCACTAAGAAATCTGCTGCTGAGGCTTCTAAGAAGCCTCGGCAA",
+      "length_nt": 300,
+      "gc_pct": 50.0,
+      "sha256": "8e33fa2123803a149390f39469e696ccfac0536620f50498d40c1ee0da22701f",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[28273:29533](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 1260,
+      "feature_gene": [
+        "N"
+      ],
+      "feature_product": [
+        "nucleocapsid phosphoprotein"
+      ],
+      "feature_locus_tag": [
+        "GU280_gp10"
+      ],
+      "window_offset_in_feature": 480,
+      "window_end_in_feature": 780
+    },
+    {
+      "id": "SARS-CoV-2_ORF1ab_RdRp",
+      "accession_requested": "NC_045512.2",
+      "accession_retrieved": "NC_045512.2",
+      "record_description": "Severe acute respiratory syndrome coronavirus 2 isolate Wuhan-Hu-1, complete genome",
+      "record_length_nt": 29903,
+      "organism": "Severe acute respiratory syndrome coronavirus 2",
+      "category": "Respiratory RNA Virus",
+      "gene_label": "RdRp (nsp12)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "AAAGACTTCTATGACTTTGCTGTGTCTAAGGGTTTCTTTAAGGAAGGAAGTTCTGTTGAATTAAAACACTTCTTCTTTGCTCAGGATGGTAATGCTGCTATCAGCGATTATGACTACTATCGTTATAATCTACCAACAATGTGTGATATCAGACAACTACTATTTGTAGTTGAAGTTGTTGATAAGTACTTTGATTGTTACGATGGTGGCTGTATTAATGCTAACCAAGTCATCGTCAACAACCTAGACAAATCAGCTGGTTTTCCATTTAATAAATGGGGTAAGGCTAGACTTTATTAT",
+      "length_nt": 300,
+      "gc_pct": 35.33,
+      "sha256": "aa2732edf59ad6ede28f6539038176dd9591aa9a4323487b6641a32ec9eb4287",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "mat_peptide",
+      "feature_location": "join{[13441:13468](+), [13467:16236](+)}",
+      "feature_strand": "plus",
+      "feature_length_nt": 2796,
+      "feature_gene": [
+        "ORF1ab"
+      ],
+      "feature_product": [
+        "RNA-dependent RNA polymerase"
+      ],
+      "feature_locus_tag": [
+        "GU280_gp01"
+      ],
+      "window_offset_in_feature": 1248,
+      "window_end_in_feature": 1548
+    },
+    {
+      "id": "SARS-CoV-2_Spike_RBD",
+      "accession_requested": "NC_045512.2",
+      "accession_retrieved": "NC_045512.2",
+      "record_description": "Severe acute respiratory syndrome coronavirus 2 isolate Wuhan-Hu-1, complete genome",
+      "record_length_nt": 29903,
+      "organism": "Severe acute respiratory syndrome coronavirus 2",
+      "category": "Respiratory RNA Virus",
+      "gene_label": "Spike (RBD)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "AATATTACAAACTTGTGCCCTTTTGGTGAAGTTTTTAACGCCACCAGATTTGCATCTGTTTATGCTTGGAACAGGAAGAGAATCAGCAACTGTGTTGCTGATTATTCTGTCCTATATAATTCCGCATCATTTTCCACTTTTAAGTGTTATGGAGTGTCTCCTACTAAATTAAATGATCTCTGCTTTACTAATGTCTATGCAGATTCATTTGTAATTAGAGGTGATGAAGTCAGACAAATCGCTCCAGGGCAAACTGGAAAGATTGCTGATTATAATTATAAATTACCAGATGATTTTACA",
+      "length_nt": 300,
+      "gc_pct": 35.0,
+      "sha256": "ac70d4d5790102222b6a8e5fa97a534e71ef84afd51da6bfaa9d831bff3efe77",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[21562:25384](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 3822,
+      "feature_gene": [
+        "S"
+      ],
+      "feature_product": [
+        "surface glycoprotein"
+      ],
+      "feature_locus_tag": [
+        "GU280_gp02"
+      ],
+      "window_offset_in_feature": 990,
+      "window_end_in_feature": 1290
+    },
+    {
+      "id": "Influenza_A_M1",
+      "accession_requested": "NC_002016.1",
+      "accession_retrieved": "NC_002016.1",
+      "record_description": "Influenza A virus (A/Puerto Rico/8/1934(H1N1)) segment 7, complete sequence",
+      "record_length_nt": 1027,
+      "organism": "Influenza A virus (A/Puerto Rico/8/1934(H1N1))",
+      "category": "Respiratory RNA Virus",
+      "gene_label": "Matrix protein 1 (M1)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "GACGCTTTGTCCAAAATGCCCTTAATGGGAACGGGGATCCAAATAACATGGACAAAGCAGTTAAACTGTATAGGAAGCTCAAGAGGGAGATAACATTCCATGGGGCCAAAGAAATCTCACTCAGTTATTCTGCTGGTGCACTTGCCAGTTGTATGGGCCTCATATACAACAGGATGGGGGCTGTGACCACTGAAGTGGCATTTGGCCTGGTATGTGCAACCTGTGAACAGATTGCTGACTCCCAGCATCGGTCTCATAGGCAAATGGTGACAACAACCAACCCACTAATCAGACATGAGA",
+      "length_nt": 300,
+      "gc_pct": 47.33,
+      "sha256": "15f38a8f6e631a2816edcd0f51246d36f58870090afb0c463fb1456bd4bf59e1",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[25:784](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 759,
+      "feature_gene": [
+        "M1"
+      ],
+      "feature_product": [
+        "matrix protein 1"
+      ],
+      "feature_locus_tag": [
+        "FLUAVs7gp1"
+      ],
+      "window_offset_in_feature": 229,
+      "window_end_in_feature": 529
+    },
+    {
+      "id": "Influenza_A_HA_H1N1",
+      "accession_requested": "NC_026433.1",
+      "accession_retrieved": "NC_026433.1",
+      "record_description": "Influenza A virus (A/California/07/2009(H1N1)) segment 4 hemagglutinin (HA) gene, complete cds",
+      "record_length_nt": 1701,
+      "organism": "Influenza A virus (A/California/07/2009(H1N1))",
+      "category": "Respiratory RNA Virus",
+      "gene_label": "Hemagglutinin (HA)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "GATTGAGGAATATCCCGTCTATTCAATCTAGAGGCCTATTTGGGGCCATTGCCGGTTTCATTGAAGGGGGGTGGACAGGGATGGTAGATGGATGGTACGGTTATCACCATCAAAATGAGCAGGGGTCAGGATATGCAGCCGACCTGAAGAGCACACAGAATGCCATTGACGAGATTACTAACAAAGTAAATTCTGTTATTGAAAAGATGAATACACAGTTCACAGCAGTAGGTAAAGAGTTCAACCACCTGGAAAAAAGAATAGAGAATTTAAATAAAAAAGTTGATGATGGTTTCCTGG",
+      "length_nt": 300,
+      "gc_pct": 42.0,
+      "sha256": "9afa24eca967610ec5fb28a8ed7e022f4aa9cb93fbcb54eb0e86dfdc26da8fc6",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[0:1701](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 1701,
+      "feature_gene": [
+        "HA"
+      ],
+      "feature_product": [
+        "hemagglutinin"
+      ],
+      "feature_locus_tag": [
+        "UJ99_s4gp1"
+      ],
+      "window_offset_in_feature": 1000,
+      "window_end_in_feature": 1300
+    },
+    {
+      "id": "Influenza_B_HA",
+      "accession_requested": "NC_002207.1",
+      "accession_retrieved": "NC_002207.1",
+      "record_description": "Influenza B virus (B/Lee/1940) segment 4, complete sequence",
+      "record_length_nt": 1882,
+      "organism": "Influenza B virus (B/Lee/1940)",
+      "category": "Respiratory RNA Virus",
+      "gene_label": "Hemagglutinin (HA)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "GTGGCTTCCCAAATCAAACAGAAGACGAAGGGCTAAAACAAAGCGGCAGAATTGTTGTTGATTACATGGTACAAAAACCTGGAAAAACAGGAACAATTGTTTATCAAAGAGGCATTTTATTGCCTCAAAAAGTGTGGTGCGCAAGTGGCAGGAGCAAGGTAATAAAAGGGTCCTTGCCTTTAATTGGTGAAGCAGATTGCCTCCACGAAAAGTACGGTGGATTAAATAAAAGCAAGCCTTACTACACAGGAGAGCATGCAAAGGCCATAGGAAATTGCCCAATATGGGTGAAAACACCCT",
+      "length_nt": 300,
+      "gc_pct": 42.33,
+      "sha256": "46081d674710510fa70c767131167088bf8ae32c3dc9450d7813d94cee4e4b52",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[33:1788](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 1755,
+      "feature_gene": [
+        "HA"
+      ],
+      "feature_product": [
+        "hemagglutinin"
+      ],
+      "feature_locus_tag": [
+        "FLUBVsRNA-4gp1"
+      ],
+      "window_offset_in_feature": 727,
+      "window_end_in_feature": 1027
+    },
+    {
+      "id": "RSV_A_Fusion_F",
+      "accession_requested": "NC_038235.1",
+      "accession_retrieved": "NC_038235.1",
+      "record_description": "Human respiratory syncytial virus isolate HRSV/A/USA/001/198X, complete genome",
+      "record_length_nt": 15222,
+      "organism": "human respiratory syncytial virus",
+      "category": "Respiratory RNA Virus",
+      "gene_label": "Fusion protein (F)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "GTGTTAATGCAGGTGTAACTACACCTGTAAGCACTTACATGTTAACTAATAGTGAATTATTGTCATTAATCAATGATATGCCTATAACAAATGATCAGAAAAAGTTAATGTCCAACAATGTTCAAATAGTTAGACAGCAAAGTTACTCTATCATGTCCATAATAAAAGAGGAAGTCTTAGCATATGTAGTACAATTACCACTATATGGTGTTATAGATACACCCTGTTGGAAACTACACACATCCCCTCTATGTACAACCAACACAAAAGAAGGGTCCAACATCTGTTTAACAAGAACTG",
+      "length_nt": 300,
+      "gc_pct": 34.0,
+      "sha256": "8d769225b7feba27ba5fd21d70b0f151a429a7a6e86e5639e7c3d62d6c0d385b",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[5660:7385](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 1725,
+      "feature_gene": [
+        "F"
+      ],
+      "feature_product": [
+        "fusion glycoprotein"
+      ],
+      "feature_locus_tag": [
+        "DZD21_gp08"
+      ],
+      "window_offset_in_feature": 712,
+      "window_end_in_feature": 1012
+    },
+    {
+      "id": "RSV_B_Nucleoprotein_N",
+      "accession_requested": "NC_001781.1",
+      "accession_retrieved": "NC_001781.1",
+      "record_description": "Human orthopneumovirus Subgroup B, complete genome",
+      "record_length_nt": 15225,
+      "organism": "human respiratory syncytial virus",
+      "category": "Respiratory RNA Virus",
+      "gene_label": "Nucleoprotein (N)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "CCAGAATATAGGCATGATTCTCCAGACTGTGGGATGATAATACTGTGTATAGCAGCACTTGTAATAACCAAATTAGCAGCAGGAGACAGATCAGGTCTTACAGCAGTAATTAGGAGGGCAAACAATGTCTTAAAAAATGAAATAAAACGCTACAAGGGTCTCATACCAAAGGATATAGCTAACAGTTTTTATGAAGTGTTTGAAAAACACCCTCATCTTATAGATGTTTTTGTGCACTTTGGCATTGCACAATCATCAACAAGAGGGGGTAGTAGAGTTGAAGGAATCTTTGCAGGATTG",
+      "length_nt": 300,
+      "gc_pct": 38.33,
+      "sha256": "366e2b6f68ab99c2ddad4d209a958ffe59dec61d36b5ec6168a8f2814d39b9a2",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[1139:2315](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 1176,
+      "feature_gene": [
+        "N"
+      ],
+      "feature_product": [
+        "nucleoprotein"
+      ],
+      "feature_locus_tag": [
+        "HRSVgp03"
+      ],
+      "window_offset_in_feature": 438,
+      "window_end_in_feature": 738
+    },
+    {
+      "id": "Human_Metapneumovirus_N",
+      "accession_requested": "NC_039199.1",
+      "accession_retrieved": "NC_039199.1",
+      "record_description": "Human metapneumovirus isolate 00-1, complete genome",
+      "record_length_nt": 13350,
+      "organism": "human metapneumovirus",
+      "category": "Respiratory RNA Virus",
+      "gene_label": "Nucleoprotein (N)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "AAAATCAGAGGCCCTCAGCACCAGACACACCCATAATCTTATTATGTGTAGGTGCCTTAATATTCACTAAACTAGCATCAACCATAGAAGTGGGACTAGAGACCACAGTCAGAAGGGCTAACCGTGTACTAAGTGATGCACTCAAGAGATACCCTAGAATGGACATACCAAAGATTGCCAGATCCTTCTATGACTTATTTGAACAAAAAGTGTATCACAGAAGTTTGTTCATTGAGTATGGCAAAGCATTAGGCTCATCATCTACAGGCAGCAAAGCAGAAAGTCTATTTGTTAATATAT",
+      "length_nt": 300,
+      "gc_pct": 39.67,
+      "sha256": "4ea21522ff2e5a317e1c9e314506f1c1cc9d40928fcf2aa005f1bb4783c5087c",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[39:1224](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 1185,
+      "feature_gene": [
+        "N"
+      ],
+      "feature_product": [
+        "nucleoprotein"
+      ],
+      "feature_locus_tag": [
+        "D1Y22_gp1"
+      ],
+      "window_offset_in_feature": 442,
+      "window_end_in_feature": 742
+    },
+    {
+      "id": "Measles_Virus_N",
+      "accession_requested": "NC_001498.1",
+      "accession_retrieved": "NC_001498.1",
+      "record_description": "Measles virus, complete genome",
+      "record_length_nt": 15894,
+      "organism": "Measles morbillivirus",
+      "category": "Respiratory RNA Virus",
+      "gene_label": "Nucleoprotein (N)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "AAATGGTTGGATGTGGTGAGGAACAGGATTGCCGAGGACCTCTCTTTACGCCGATTCATGGTGGCTCTAATCCTGGATATCAAGAGGACACCCGGGAACAAACCTAGGATTGCTGAAATGATATGTGACATTGATACATATATCGTAGAGGCAGGATTAGCCAGTTTTATCCTGACTATTAAGTTTGGGATAGAAACTATGTATCCTGCTCTTGGACTGCATGAATTTGCTGGTGAGTTATCCACACTTGAGTCCTTGATGAATCTTTACCAGCAAATGGGAGAAACTGCACCCTACATG",
+      "length_nt": 300,
+      "gc_pct": 43.67,
+      "sha256": "faaabef8594ba4ca25e44aac4e367bb22a53666401173a02cc0e678bfd68ec45",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[107:1685](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 1578,
+      "feature_gene": [
+        "N"
+      ],
+      "feature_product": [
+        "nucleocapsid protein"
+      ],
+      "feature_locus_tag": [
+        "MeVgp1"
+      ],
+      "window_offset_in_feature": 639,
+      "window_end_in_feature": 939
+    },
+    {
+      "id": "Rhinovirus_A_VP1",
+      "accession_requested": "NC_001617.1",
+      "accession_retrieved": "NC_001617.1",
+      "record_description": "Human rhinovirus 89, complete genome",
+      "record_length_nt": 7152,
+      "organism": "Rhinovirus A",
+      "category": "Respiratory RNA Virus",
+      "gene_label": "VP1 capsid",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "ACATGGAAGGTTAGTCTTCAAGAAATGGCACAAATCAGAAGAAAATATGAATTATTCACATATACAAGATTTGATTCAGAGATAACAATAGTCACTGCAGCCGCAGCTCAAGGAAATGATAGTGGACATATAGTATTGCAATTTATGTATGTACCCCCAGGAGCACCTGTCCCCGAAAAACGTGATGATTACACATGGCAATCAGGAACAAATGCATCTGTGTTCTGGCAAGAAGGACAACCATACCCCAGATTCACAATCCCTTTTATGAGCATTGCATCAGCCTATTACATGTTTTAT",
+      "length_nt": 300,
+      "gc_pct": 39.0,
+      "sha256": "879ff475bd31d21e76df0ba015537d56c3ad72cd230476da637c00e1bd60bebc",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "mat_peptide",
+      "feature_location": "[2340:3234](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 894,
+      "feature_gene": [],
+      "feature_product": [
+        "capsid protein VP1"
+      ],
+      "feature_locus_tag": [
+        "HRV89gp1"
+      ],
+      "window_offset_in_feature": 297,
+      "window_end_in_feature": 597
+    },
+    {
+      "id": "Dengue_Virus_1_NS1",
+      "accession_requested": "NC_001477.1",
+      "accession_retrieved": "NC_001477.1",
+      "record_description": "Dengue virus 1, complete genome",
+      "record_length_nt": 10735,
+      "organism": "dengue virus type 1",
+      "category": "Vector-Borne RNA Virus",
+      "gene_label": "NS1",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "GATGTACAGAATACCACCTTCATCATCGACGGCCCAAACACCCCAGAATGCCCTGATAACCAAAGAGCATGGAACATTTGGGAAGTTGAAGACTATGGATTTGGAATTTTCACGACAAACATATGGTTGAAATTGCGTGACTCCTACACTCAAGTGTGTGACCACCGGCTAATGTCAGCTGCCATCAAGGATAGCAAAGCAGTCCATGCTGACATGGGGTACTGGATAGAAAGTGAAAAGAACGAGACTTGGAAGTTGGCAAGAGCCTCCTTCATAGAAGTTAAGACATGCATCTGGCCA",
+      "length_nt": 300,
+      "gc_pct": 45.67,
+      "sha256": "6f905b568a030d52bd21fd9dea1d947c9cc4c159179117a93add79457a05babf",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "mat_peptide",
+      "feature_location": "[2419:3475](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 1056,
+      "feature_gene": [
+        "POLY"
+      ],
+      "feature_product": [
+        "nonstructural protein NS1"
+      ],
+      "feature_locus_tag": [
+        "DV1_gp1"
+      ],
+      "window_offset_in_feature": 378,
+      "window_end_in_feature": 678
+    },
+    {
+      "id": "Dengue_Virus_2_Envelope",
+      "accession_requested": "NC_001474.2",
+      "accession_retrieved": "NC_001474.2",
+      "record_description": "Dengue virus 2, complete genome",
+      "record_length_nt": 10723,
+      "organism": "dengue virus type 2",
+      "category": "Vector-Borne RNA Virus",
+      "gene_label": "Envelope (E)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "TGCTGCAGATGGAAAATAAAGCTTGGCTGGTGCACAGGCAATGGTTCCTAGACCTGCCGTTACCATGGTTGCCCGGAGCGGACACACAAGGGTCAAATTGGATACAGAAAGAGACATTGGTCACTTTCAAAAATCCCCATGCGAAGAAACAGGATGTTGTTGTTTTAGGATCCCAAGAAGGGGCCATGCACACAGCACTTACAGGGGCCACAGAAATCCAAATGTCATCAGGAAACTTACTCTTCACAGGACATCTCAAGTGCAGGCTGAGAATGGACAAGCTACAGCTCAAAGGAATGT",
+      "length_nt": 300,
+      "gc_pct": 47.67,
+      "sha256": "f528686a6ac299230c0743babb9caedb2093491906a4757de5d3979f81f147b3",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "mat_peptide",
+      "feature_location": "[936:2421](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 1485,
+      "feature_gene": [
+        "POLY"
+      ],
+      "feature_product": [
+        "envelope protein E"
+      ],
+      "feature_locus_tag": [
+        "DENV_gp1"
+      ],
+      "window_offset_in_feature": 592,
+      "window_end_in_feature": 892
+    },
+    {
+      "id": "Dengue_Virus_3_Capsid",
+      "accession_requested": "NC_001475.2",
+      "accession_retrieved": "NC_001475.2",
+      "record_description": "Dengue virus 3, complete genome",
+      "record_length_nt": 10707,
+      "organism": "dengue virus type 3",
+      "category": "Vector-Borne RNA Virus",
+      "gene_label": "Capsid (C)",
+      "match_note": "2 feature(s) matched; took copy_index 0",
+      "sequence": "ACGGGAAAACCGTCTATCAATATGCTGAAACGCGTGAGAAACCGTGTGTCAACTGGATCACAGTTGGCGAAGAGATTCTCAAAAGGACTGCTGAACGGCCAGGGACCAATGAAATTGGTTATGGCGTTCATAGCTTTCCTCAGATTTCTAGCCATTCCACCAACAGCAGGAGTCTTGGCTAGATGGGGAACCTTCAAGAAGTCGGGGGCCATTAAGGTCCTGAAAGGCTTCAAGAAGGAGATCTCAAACATGCTGAGCATAATCAACCAACGGAAAAAGACATCGCTCTGTCTCATGATG",
+      "length_nt": 300,
+      "gc_pct": 47.33,
+      "sha256": "d26c3265be45b9c5020d82fd92adef7dcf54703b6b197674f890c8c114f15613",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "mat_peptide",
+      "feature_location": "[94:436](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 342,
+      "feature_gene": [
+        "POLY"
+      ],
+      "feature_product": [
+        "anchored capsid protein ancC"
+      ],
+      "feature_locus_tag": [
+        "DV3_gp1"
+      ],
+      "window_offset_in_feature": 21,
+      "window_end_in_feature": 321
+    },
+    {
+      "id": "Zika_Virus_Envelope",
+      "accession_requested": "NC_012532.1",
+      "accession_retrieved": "NC_012532.1",
+      "record_description": "Zika virus strain MR 766, complete genome",
+      "record_length_nt": 10794,
+      "organism": "Zika virus",
+      "category": "Vector-Borne RNA Virus",
+      "gene_label": "Envelope (E)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "TTCGTGGAGGGCATGTCAGGTGGGACCTGGGTTGATGTTGTCTTGGAACATGGAGGCTGCGTTACCGTGATGGCACAGGACAAGCCAACAGTCGACATAGAGTTGGTCACGACGACGGTTAGTAACATGGCCGAGGTAAGATCCTATTGCTACGAGGCATCGATATCGGACATGGCTTCGGACAGTCGTTGCCCAACACAAGGTGAAGCCTACCTTGACAAGCAATCAGACACTCAATATGTCTGCAAAAGAACATTAGTGGACAGAGGTTGGGGAAACGGTTGTGGACTTTTTGGCAAA",
+      "length_nt": 300,
+      "gc_pct": 50.33,
+      "sha256": "7c30890bc454c82ad1434b17efa74999ddb68a5c05bd9af43c0f6a9a1b894b19",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[106:10366](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 10260,
+      "feature_gene": [
+        "POLY"
+      ],
+      "feature_product": [
+        "polyprotein"
+      ],
+      "feature_locus_tag": [
+        "ZIKV_gp1"
+      ],
+      "window_offset_in_feature": 900,
+      "window_end_in_feature": 1200
+    },
+    {
+      "id": "Zika_Virus_NS5_RdRp",
+      "accession_requested": "NC_012532.1",
+      "accession_retrieved": "NC_012532.1",
+      "record_description": "Zika virus strain MR 766, complete genome",
+      "record_length_nt": 10794,
+      "organism": "Zika virus",
+      "category": "Vector-Borne RNA Virus",
+      "gene_label": "NS5",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "AGATGTCGGCCCTGGAGTTCTACTCTTATAAAAAGTCAGGTATCACTGAAGTGTGTAGAGAGGAGGCTCGCCGTGCCCTCAAGGATGGAGTGGCCACAGGAGGACATGCCGTATCCCGGGGAAGTGCAAAGATCAGATGGTTGGAGGAGAGAGGATATCTGCAGCCCTATGGGAAGGTTGTTGACCTCGGATGTGGCAGAGGGGGCTGGAGCTATTATGCCGCCACCATCCGCAAAGTGCAGGAGGTGAGAGGATACACAAAGGGAGGTCCCGGTCATGAAGAACCCATGCTGGTGCAAA",
+      "length_nt": 300,
+      "gc_pct": 54.67,
+      "sha256": "12d5708ffcfb65438293304b96d6afa8bc4c2f5b06f64591d4dcb8a857eb59be",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[106:10366](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 10260,
+      "feature_gene": [
+        "POLY"
+      ],
+      "feature_product": [
+        "polyprotein"
+      ],
+      "feature_locus_tag": [
+        "ZIKV_gp1"
+      ],
+      "window_offset_in_feature": 7600,
+      "window_end_in_feature": 7900
+    },
+    {
+      "id": "Chikungunya_Virus_E1",
+      "accession_requested": "NC_004162.2",
+      "accession_retrieved": "NC_004162.2",
+      "record_description": "Chikungunya virus, complete genome",
+      "record_length_nt": 11826,
+      "organism": "Chikungunya virus",
+      "category": "Vector-Borne RNA Virus",
+      "gene_label": "E1 envelope",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "GAACACGGTGGGAGTACCGTATAAGACTCTAGTCAACAGACCGGGCTACAGCCCCATGGTACTGGAGATGGAGCTACTGTCAGTCACTTTGGAGCCAACGCTATCGCTTGATTACATCACGTGCGAATACAAAACCGTCATCCCGTCTCCGTACGTGAAATGCTGCGGTACAGCAGAGTGCAAGGACAAAAACCTACCTGACTACAGCTGTAAGGTCTTCACCGGCGTCTACCCATTTATGTGGGGCGGCGCCTACTGCTTCTGCGACGCTGAAAACACGCAATTGAGCGAAGCACATGT",
+      "length_nt": 300,
+      "gc_pct": 52.33,
+      "sha256": "93678fe1a66d518164fb9bd7217a10496456d2554f89f4638d1a1711da2bd6fd",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[7566:11313](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 3747,
+      "feature_gene": [],
+      "feature_product": [
+        "structural polyprotein"
+      ],
+      "feature_locus_tag": [
+        "CHIKVgp2"
+      ],
+      "window_offset_in_feature": 2450,
+      "window_end_in_feature": 2750
+    },
+    {
+      "id": "Ebola_Virus_Zaire_NP",
+      "accession_requested": "NC_002549.1",
+      "accession_retrieved": "NC_002549.1",
+      "record_description": "Zaire ebolavirus isolate Ebola virus/H.sapiens-tc/COD/1976/Yambuku-Mayinga, complete genome",
+      "record_length_nt": 18959,
+      "organism": "Zaire ebolavirus",
+      "category": "Vector-Borne RNA Virus",
+      "gene_label": "Nucleoprotein (NP)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "CTCGGAGTCGCCACAGCACACGGGAGTACCCTCGCAGGAGTAAATGTTGGAGAACAGTATCAACAACTCAGAGAGGCTGCCACTGAGGCTGAGAAGCAACTCCAACAATATGCAGAGTCTCGCGAACTTGACCATCTTGGACTTGATGATCAGGAAAAGAAAATTCTTATGAACTTCCATCAGAAAAAGAACGAAATCAGCTTCCAGCAAACAAACGCTATGGTAACTCTAAGAAAAGAGCGCCTGGCCAAGCTGACAGAAGCTATCACTGCTGCGTCACTGCCCAAAACAAGTGGACAT",
+      "length_nt": 300,
+      "gc_pct": 47.33,
+      "sha256": "9b90e602a97c43fb40df2ecbc55c2bc886dcb92c191a6339c3b54c1821f94d8d",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[469:2689](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 2220,
+      "feature_gene": [
+        "NP"
+      ],
+      "feature_product": [
+        "nucleoprotein"
+      ],
+      "feature_locus_tag": [
+        "ZEBOVgp1"
+      ],
+      "window_offset_in_feature": 960,
+      "window_end_in_feature": 1260
+    },
+    {
+      "id": "Marburg_Virus_NP",
+      "accession_requested": "NC_001608.3",
+      "accession_retrieved": "NC_001608.3",
+      "record_description": "Marburg marburgvirus isolate Marburg virus/H.sapiens-tc/KEN/1980/Mt. Elgon-Musoke, complete genome",
+      "record_length_nt": 19111,
+      "organism": "Orthomarburgvirus marburgense",
+      "category": "Vector-Borne RNA Virus",
+      "gene_label": "Nucleoprotein (NP)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "TCAGCAATTGCGCTGGGTGTGGCAACAGCACACGGCAGTACATTGGCTGGTGTCAATGTTGGCGAACAATATCAACAACTACGAGAGGCGGCACATGATGCGGAAGTAAAACTACAAAGGCGACATGAACATCAGGAAATTCAAGCTATTGCCGAGGATGACGAGGAAAGGAAGATATTAGAACAATTCCACCTTCAGAAAACTGAAATCACACACAGTCAGACACTAGCCGTCCTCAGCCAGAAACGAGAAAAATTAGCTCGTCTCGCTGCAGAAATTGAAAACAATATTGTGGAAGAT",
+      "length_nt": 300,
+      "gc_pct": 45.0,
+      "sha256": "f9cbdfb8334f6bdf2afac77a9b8659492f32d3ca2602d164f6afd95471cdcb8c",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[103:2191](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 2088,
+      "feature_gene": [
+        "NP"
+      ],
+      "feature_product": [
+        "nucleoprotein"
+      ],
+      "feature_locus_tag": [
+        "MARV_gp1"
+      ],
+      "window_offset_in_feature": 894,
+      "window_end_in_feature": 1194
+    },
+    {
+      "id": "Mpox_Virus_F3L",
+      "accession_requested": "NC_063383.1",
+      "accession_retrieved": "NC_063383.1",
+      "record_description": "Monkeypox virus, complete genome",
+      "record_length_nt": 197209,
+      "organism": "Monkeypox virus",
+      "category": "DNA Virus / Zoonosis",
+      "gene_label": "F3L / OPG homolog",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "ATGTTGCTATTATTGATACAAACTATGGATGGTCAGGAACTCTCATTGAGATATTCTTCTAAAGTTTTTCTAAAGGCGTTTAACGAGAGAAAGGACAGTATCAAATTCGTGAAATTACTATCCCACTTTTATCCGGCAGTTATTAACAGTAATATTAATGTTATAAACTATTTTAACCGCATGTTTCACTTTTTCGAACATGAAAAGAGAACTAATTACGAATACGAAAGAGGAAATATTATAATTTTTCCCCTAGCACTGTATTCGGCAGATAAAGTAGATACCGAGTTAGCTATCAAA",
+      "length_nt": 300,
+      "gc_pct": 32.0,
+      "sha256": "e85c7ed06dc44c40ed04b7a41c1945a34b9d13bd0e91c7b3f78591e3fe8664ad",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[34676:35996](-)",
+      "feature_strand": "minus",
+      "feature_length_nt": 1320,
+      "feature_gene": [
+        "OPG054"
+      ],
+      "feature_product": [
+        "Serine/threonine-protein kinase"
+      ],
+      "feature_locus_tag": [
+        "NBT03_gp034"
+      ],
+      "window_offset_in_feature": 510,
+      "window_end_in_feature": 810
+    },
+    {
+      "id": "HSV_1_Glycoprotein_D",
+      "accession_requested": "NC_001806.2",
+      "accession_retrieved": "NC_001806.2",
+      "record_description": "Human herpesvirus 1 strain 17, complete genome",
+      "record_length_nt": 152222,
+      "organism": "Human alphaherpesvirus 1",
+      "category": "DNA Virus / Zoonosis",
+      "gene_label": "Glycoprotein D (US6)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "CTCTGGGGGCCTGTCCCATCCGAACGCAGCCCCGCTGGAACTACTATGACAGCTTCAGCGCCGTCAGCGAGGATAACCTGGGGTTCCTGATGCACGCCCCCGCGTTTGAGACCGCCGGCACGTACCTGCGGCTCGTGAAGATAAACGACTGGACGGAGATTACACAGTTTATCCTGGAGCACCGAGCCAAGGGCTCCTGTAAGTACGCCCTCCCGCTGCGCATCCCCCCGTCAGCCTGCCTCTCCCCCCAGGCCTACCAGCAGGGGGTGACGGTGGACAGCATCGGGATGCTGCCCCGCT",
+      "length_nt": 300,
+      "gc_pct": 64.33,
+      "sha256": "d10517bef6fd214cc3a4a58a48f05124914fad85ffc6165b121b265e1cede309",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[138422:139607](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 1185,
+      "feature_gene": [
+        "US6"
+      ],
+      "feature_product": [
+        "envelope glycoprotein D"
+      ],
+      "feature_locus_tag": [
+        "HHV1gp00p09"
+      ],
+      "window_offset_in_feature": 442,
+      "window_end_in_feature": 742
+    },
+    {
+      "id": "Cytomegalovirus_UL83_pp65",
+      "accession_requested": "NC_006273.2",
+      "accession_retrieved": "NC_006273.2",
+      "record_description": "Human herpesvirus 5 strain Merlin, complete genome",
+      "record_length_nt": 235646,
+      "organism": "Human betaherpesvirus 5",
+      "category": "DNA Virus / Zoonosis",
+      "gene_label": "UL83 (pp65)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "TGCGAGGACGTGCCCTCCGGCAAGCTCTTTATGCACGTCACGCTGGGCTCTGACGTGGAAGAGGACCTAACGATGACCCGCAACCCGCAACCCTTCATGCGCCCCCACGAGCGCAACGGCTTTACGGTGTTGTGTCCCAAAAATATGATAATCAAACCGGGCAAGATCTCGCACATCATGCTGGATGTGGCTTTTACCTCACACGAGCATTTTGGGCTGCTGTGTCCCAAGAGCATCCCGGGCCTGAGCATCTCAGGTAACCTGTTGATGAACGGGCAGCAAATCTTCCTGGAGGTACAA",
+      "length_nt": 300,
+      "gc_pct": 55.33,
+      "sha256": "e3ce1c7b64ecbe612352fcb6632c0633ce5a2a9cf3367b99c61dc4747acf8711",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[120655:122341](-)",
+      "feature_strand": "minus",
+      "feature_length_nt": 1686,
+      "feature_gene": [
+        "UL83"
+      ],
+      "feature_product": [
+        "tegument protein pp65"
+      ],
+      "feature_locus_tag": [
+        "HHV5wtgp077"
+      ],
+      "window_offset_in_feature": 693,
+      "window_end_in_feature": 993
+    },
+    {
+      "id": "Epstein_Barr_Virus_EBNA1",
+      "accession_requested": "NC_007605.1",
+      "accession_retrieved": "NC_007605.1",
+      "record_description": "Human gammaherpesvirus 4, complete genome",
+      "record_length_nt": 171823,
+      "organism": "Human gammaherpesvirus 4",
+      "category": "DNA Virus / Zoonosis",
+      "gene_label": "EBNA-1",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "GCATCGTGGTCAAGGAGGTTCCAACCCGAAATTTGAGAACATTGCAGAAGGTTTAAGAGCTCTCCTGGCTAGGAGTCACGTAGAAAGGACTACCGACGAAGGAACTTGGGTCGCCGGTGTGTTCGTATATGGAGGTAGTAAGACCTCCCTTTACAACCTAAGGCGAGGAACTGCCCTTGCTATTCCACAATGTCGTCTTACACCATTGAGTCGTCTCCCCTTTGGAATGGCCCCTGGACCCGGCCCACAACCTGGCCCGCTAAGGGAGTCCATTGTCTGTTATTTCATGGTCTTTTTACA",
+      "length_nt": 300,
+      "gc_pct": 51.0,
+      "sha256": "e2f208091f5f5856ee76a8d1956143275dede6c9d926884473fed7f36021aace",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[95661:97587](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 1926,
+      "feature_gene": [
+        "EBNA-1"
+      ],
+      "feature_product": [
+        "nuclear antigen EBNA-1"
+      ],
+      "feature_locus_tag": [
+        "HHV4_EBNA-1.2"
+      ],
+      "window_offset_in_feature": 1400,
+      "window_end_in_feature": 1700
+    },
+    {
+      "id": "HPV_16_E6",
+      "accession_requested": "NC_001526.4",
+      "accession_retrieved": "NC_001526.4",
+      "record_description": "Human papillomavirus type 16, complete genome",
+      "record_length_nt": 7906,
+      "organism": "Human papillomavirus 16",
+      "category": "DNA Virus / Zoonosis",
+      "gene_label": "E6 oncogene",
+      "match_note": "2 feature(s) matched; took copy_index 0",
+      "sequence": "TACATGATATAATATTAGAATGTGTGTACTGCAAGCAACAGTTACTGCGACGTGAGGTATATGACTTTGCTTTTCGGGATTTATGCATAGTATATAGAGATGGGAATCCATATGCTGTATGTGATAAATGTTTAAAGTTTTATTCTAAAATTAGTGAGTATAGACATTATTGTTATAGTTTGTATGGAACAACATTAGAACAGCAATACAACAAACCGTTGTGTGATTTGTTAATTAGGTGTATTAACTGTCAAAAGCCACTGTGTCCTGAAGAAAAGCAAAGACATCTGGACAAAAAGC",
+      "length_nt": 300,
+      "gc_pct": 33.0,
+      "sha256": "1efd4fce567294eddcc16e5a6b46a4314f77769fe4180223a089a16a937df76f",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[7124:7601](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 477,
+      "feature_gene": [
+        "E6"
+      ],
+      "feature_product": [
+        "transforming protein E6"
+      ],
+      "feature_locus_tag": [
+        "HpV16gp1"
+      ],
+      "window_offset_in_feature": 88,
+      "window_end_in_feature": 388
+    },
+    {
+      "id": "Hepatitis_B_Virus_Core",
+      "accession_requested": "NC_003977.2",
+      "accession_retrieved": "NC_003977.2",
+      "record_description": "Hepatitis B virus (strain ayw) genome",
+      "record_length_nt": 3182,
+      "organism": "Hepatitis B virus",
+      "category": "DNA Virus / Zoonosis",
+      "gene_label": "Core antigen (HBcAg)",
+      "match_note": "2 feature(s) matched; took copy_index 0",
+      "sequence": "GAGATCTTCTAGATACCGCCTCAGCTCTGTATCGGGAAGCCTTAGAGTCTCCTGAGCATTGTTCACCTCACCATACTGCACTCAGGCAAGCAATTCTTTGCTGGGGGGAACTAATGACTCTAGCTACCTGGGTGGGTGTTAATTTGGAAGATCCAGCGTCTAGAGACCTAGTAGTCAGTTATGTCAACACTAATATGGGCCTAAAGTTCAGGCAACTCTTGTGGTTTCACATTTCTTGTCTCACTTTTGGAAGAGAAACAGTTATAGAGTATTTGGTGTCTTTCGGAGTGTGGATTCGCA",
+      "length_nt": 300,
+      "gc_pct": 45.33,
+      "sha256": "7c07fe3d4a3f920479b5b77e67f361b02cea95e6de5c1c194d73835ac5d36be8",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[1815:2454](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 639,
+      "feature_gene": [
+        "C"
+      ],
+      "feature_product": [
+        "pre-capsid protein"
+      ],
+      "feature_locus_tag": [
+        "HBVgp4"
+      ],
+      "window_offset_in_feature": 169,
+      "window_end_in_feature": 469
+    },
+    {
+      "id": "Adenovirus_Hexon",
+      "accession_requested": "NC_001405.1",
+      "accession_retrieved": "NC_001405.1",
+      "record_description": "Human adenovirus C, complete genome",
+      "record_length_nt": 35937,
+      "organism": "Human mastadenovirus C",
+      "category": "DNA Virus / Zoonosis",
+      "gene_label": "Hexon",
+      "match_note": "2 feature(s) matched; took copy_index 0",
+      "sequence": "CTGACACCTATCAAGCTATTAAGGCTAATGGCAATGGCTCAGGCGATAATGGAGATACTACATGGACAAAAGATGAAACTTTTGCAACACGTAATGAAATAGGAGTGGGTAACAACTTTGCCATGGAAATTAACCTAAATGCCAACCTATGGAGAAATTTCCTTTACTCCAATATTGCGCTGTACCTGCCAGACAAGCTAAAATACAACCCCACCAATGTGGAAATATCTGACAACCCCAACACCTACGACTACATGAACAAGCGAGTGGTGGCTCCCGGGCTTGTAGACTGCTACATTA",
+      "length_nt": 300,
+      "gc_pct": 43.0,
+      "sha256": "dcf1a00de4797a1e2b808c835a33192613d84149f1f9d0f2ddbb7a905abae578",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[18837:21744](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 2907,
+      "feature_gene": [
+        "L3"
+      ],
+      "feature_product": [
+        "hexon"
+      ],
+      "feature_locus_tag": [
+        "HAdVC_gp08"
+      ],
+      "window_offset_in_feature": 1303,
+      "window_end_in_feature": 1603
+    },
+    {
+      "id": "M_tuberculosis_IS6110",
+      "accession_requested": "NC_000962.3",
+      "accession_retrieved": "NC_000962.3",
+      "record_description": "Mycobacterium tuberculosis H37Rv, complete genome",
+      "record_length_nt": 4411532,
+      "organism": "Mycobacterium tuberculosis H37Rv",
+      "category": "Bacterial Pathogen",
+      "gene_label": "IS6110 transposase",
+      "match_note": "16 feature(s) matched; took copy_index 0",
+      "sequence": "CGCCGCGAGCTGCGCGATGGCGAACTCAAGGAGCACATCAGCCGCGTCCACGCCGCCAACTACGGTGTTTACGGTGCCCGCAAAGTGTGGCTAACCCTGAACCGTGAGGGCATCGAGGTGGCCAGATGCACCGTCGAACGGCTGATGACCAAACTCGGCCTGTCCGGGACCACCCGCGGCAAAGCCCGCAGGACCACGATCGCTGATCCGGCCACAGCCCGTCCCGCCGATCTCGTCCAGCGCCGCTTCGGACCACCAGCACCTAACCGGCTGTGGGTAGCAGACCTCACCTATGTGTCG",
+      "length_nt": 300,
+      "gc_pct": 65.67,
+      "sha256": "c5513f3abc4f00949356939dd4ae3f1b4534e42a1468ea3bb2a3b063c1a71e5f",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "mobile_element",
+      "feature_location": "[889020:890375](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 1355,
+      "feature_gene": [],
+      "feature_product": [],
+      "feature_locus_tag": [],
+      "window_offset_in_feature": 527,
+      "window_end_in_feature": 827
+    },
+    {
+      "id": "M_tuberculosis_rpoB_RRDR",
+      "accession_requested": "NC_000962.3",
+      "accession_retrieved": "NC_000962.3",
+      "record_description": "Mycobacterium tuberculosis H37Rv, complete genome",
+      "record_length_nt": 4411532,
+      "organism": "Mycobacterium tuberculosis H37Rv",
+      "category": "Bacterial Pathogen",
+      "gene_label": "rpoB rifampicin-resistance determining region",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "CAGGACGTGGAGGCGATCACACCGCAGACGTTGATCAACATCCGGCCGGTGGTCGCCGCGATCAAGGAGTTCTTCGGCACCAGCCAGCTGAGCCAATTCATGGACCAGAACAACCCGCTGTCGGGGTTGACCCACAAGCGCCGACTGTCGGCGCTGGGGCCCGGCGGTCTGTCACGTGAGCGTGCCGGGCTGGAGGTCCGCGACGTGCACCCGTCGCACTACGGCCGGATGTGCCCGATCGAAACCCCTGAGGGGCCCAACATCGGTCTGATCGGCTCGCTGTCGGTGTACGCGCGGGTC",
+      "length_nt": 300,
+      "gc_pct": 66.67,
+      "sha256": "9d6c32efcb23d0538ced442f1c587da03dc2e63b8cb06b62837fae3f195ab25d",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[759806:763325](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 3519,
+      "feature_gene": [
+        "rpoB"
+      ],
+      "feature_product": [
+        "DNA-directed RNA polymerase subunit beta"
+      ],
+      "feature_locus_tag": [
+        "Rv0667"
+      ],
+      "window_offset_in_feature": 1200,
+      "window_end_in_feature": 1500
+    },
+    {
+      "id": "S_aureus_mecA",
+      "accession_requested": "NC_007793.1",
+      "accession_retrieved": "NC_007793.1",
+      "record_description": "Staphylococcus aureus subsp. aureus USA300_FPR3757, complete sequence",
+      "record_length_nt": 2872769,
+      "organism": "Staphylococcus aureus subsp. aureus USA300_FPR3757",
+      "category": "Bacterial Pathogen",
+      "gene_label": "mecA (methicillin resistance)",
+      "match_note": "2 feature(s) matched; took copy_index 0",
+      "sequence": "AAACTTTACGATAAAAAGCTCCAACATGAAGATGGCTATCGTGTCACAATCGTTGACGATAATAGCAATACAATCGCACATACATTAATAGAGAAAAAGAAAAAAGATGGCAAAGATATTCAACTAACTATTGATGCTAAAGTTCAAAAGAGTATTTATAACAACATGAAAAATGATTATGGCTCAGGTACTGCTATCCACCCTCAAACAGGTGAATTATTAGCACTTGTAAGCACACCTTCATATGACGTCTATCCATTTATGTATGGCATGAGTAACGAAGAATATAATAAATTAACC",
+      "length_nt": 300,
+      "gc_pct": 33.0,
+      "sha256": "da375820c9dea6f7b18882ef252e71d1b357578c8d2588d04b2f562112138346",
+      "retrieved_utc": "2026-11-05T04:33:32+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[39126:41136](-)",
+      "feature_strand": "minus",
+      "feature_length_nt": 2010,
+      "feature_gene": [
+        "mecA"
+      ],
+      "feature_product": [
+        "PBP2a family beta-lactam-resistant peptidoglycan transpeptidase MecA"
+      ],
+      "feature_locus_tag": [
+        "SAUSA300_RS00165"
+      ],
+      "window_offset_in_feature": 855,
+      "window_end_in_feature": 1155
+    },
+    {
+      "id": "E_coli_uidA",
+      "accession_requested": "NC_000913.3",
+      "accession_retrieved": "NC_000913.3",
+      "record_description": "Escherichia coli str. K-12 substr. MG1655, complete genome",
+      "record_length_nt": 4641652,
+      "organism": "Escherichia coli str. K-12 substr. MG1655",
+      "category": "Bacterial Pathogen",
+      "gene_label": "uidA (beta-glucuronidase)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "TGCGTCACAGCCAAAAGCCAGACAGAGTGTGATATCTACCCGCTTCGCGTCGGCATCCGGTCAGTGGCAGTGAAGGGCGAACAGTTCCTGATTAACCACAAACCGTTCTACTTTACTGGCTTTGGTCGTCATGAAGATGCGGACTTGCGTGGCAAAGGATTCGATAACGTGCTGATGGTGCACGACCACGCATTAATGGACTGGATTGGGGCCAACTCCTACCGTACCTCGCATTACCCTTACGCTGAAGAGATGCTCGACTGGGCAGATGAACATGGCATCGTGGTGATTGATGAAACT",
+      "length_nt": 300,
+      "gc_pct": 52.0,
+      "sha256": "9432a44130691c7bcdd77d409780f9fd268dc023b7710377245147783a6f4106",
+      "retrieved_utc": "2026-11-05T04:33:33+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[1694259:1696071](-)",
+      "feature_strand": "minus",
+      "feature_length_nt": 1812,
+      "feature_gene": [
+        "uidA"
+      ],
+      "feature_product": [
+        "beta-glucuronidase"
+      ],
+      "feature_locus_tag": [
+        "b1617"
+      ],
+      "window_offset_in_feature": 756,
+      "window_end_in_feature": 1056
+    },
+    {
+      "id": "K_pneumoniae_blaSHV",
+      "accession_requested": "NC_016845.1",
+      "accession_retrieved": "NC_016845.1",
+      "record_description": "Klebsiella pneumoniae subsp. pneumoniae HS11286 chromosome, complete genome",
+      "record_length_nt": 5333942,
+      "organism": "Klebsiella pneumoniae subsp. pneumoniae HS11286",
+      "category": "Bacterial Pathogen",
+      "gene_label": "blaSHV-11 (intrinsic beta-lactamase)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "GCCAGCAGGATCTGGTGGACTACTCGCCGGTCAGCGAAAAACATCTTGCCGACGGCATGACGGTCGGCGAACTCTGCGCCGCCGCCATTACCATGAGCGATAACAGCGCCGCCAATCTGCTGCTGGCCACCGTCGGCGGCCCCGCAGGATTGACTGCCTTTTTGCGCCAGATCGGCGACAACGTCACCCGCCTTGACCGCTGGGAAACGGAACTGAATGAGGCGCTTCCCGGCGACGCCCGCGACACCACTACCCCGGCCAGCATGGCCGCGACCCTGCGCAAGCTGCTGACCAGCCAGC",
+      "length_nt": 300,
+      "gc_pct": 65.67,
+      "sha256": "94cb973736a368a7820eea0fec07e6ebfd97a22488c0aa66969d7dc2a90bd015",
+      "retrieved_utc": "2026-11-05T04:33:33+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[2549402:2550263](-)",
+      "feature_strand": "minus",
+      "feature_length_nt": 861,
+      "feature_gene": [],
+      "feature_product": [
+        "beta-lactamase SHV-11"
+      ],
+      "feature_locus_tag": [
+        "KPHS_25220"
+      ],
+      "window_offset_in_feature": 280,
+      "window_end_in_feature": 580
+    },
+    {
+      "id": "P_aeruginosa_gyrB",
+      "accession_requested": "NC_002516.2",
+      "accession_retrieved": "NC_002516.2",
+      "record_description": "Pseudomonas aeruginosa PAO1, complete genome",
+      "record_length_nt": 6264404,
+      "organism": "Pseudomonas aeruginosa PAO1",
+      "category": "Bacterial Pathogen",
+      "gene_label": "gyrB (DNA gyrase subunit B)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "AGATGGGCAAGTACTTCGCCGACTTCCTGCTGGAGAATCCCAACGAAGCCAAGGCCGTGGTCGGCAAGATGATCGACGCCGCCCGTGCCCGCGAGGCCGCGCGCAAGGCGCGCGAGATGACCCGCCGCAAGGGCGCGCTGGACATCGCCGGCCTGCCCGGCAAACTGGCCGATTGCCAGGAAAAGGACCCGGCGCTCTCCGAACTGTACATCGTGGAGGGTGACTCCGCGGGCGGTTCCGCCAAGCAGGGCCGCAATCGCCGGACCCAGGCGATCCTGCCGCTCAAGGGCAAGATCCTCA",
+      "length_nt": 300,
+      "gc_pct": 67.67,
+      "sha256": "18df15eccbc12d114940706ced6a1c9d2f54cf89337859b483113f8658d8e8b2",
+      "retrieved_utc": "2026-11-05T04:33:33+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[4274:6695](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 2421,
+      "feature_gene": [
+        "gyrB"
+      ],
+      "feature_product": [
+        "DNA gyrase subunit B"
+      ],
+      "feature_locus_tag": [
+        "PA0004"
+      ],
+      "window_offset_in_feature": 1060,
+      "window_end_in_feature": 1360
+    },
+    {
+      "id": "S_enterica_invA",
+      "accession_requested": "NC_003197.2",
+      "accession_retrieved": "NC_003197.2",
+      "record_description": "Salmonella enterica subsp. enterica serovar Typhimurium str. LT2, complete genome",
+      "record_length_nt": 4857450,
+      "organism": "Salmonella enterica subsp. enterica serovar Typhimurium str. LT2",
+      "category": "Bacterial Pathogen",
+      "gene_label": "invA (invasion protein A)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "CTGCCGGGATTCCCACTGCCGGTTTTTGTTATTTTATCGGTGGTTTTAAGCGTACTCTTCTATTTTAAATTCCGTGAAGCAAAACGTAGCGCCGCCAAACCTAAAACCAGCAAAGGCGAGCAGCCGCTCAGTATTGAGGAAAAAGAAGGGTCGTCGTTAGGACTGATTGGCGATCTCGATAAAGTCTCTACAGAGACCGTACCGTTGATATTACTTGTGCCGAAGAGCCGGCGTGAAGATCTGGAAAAAGCTCAACTTGCGGAGCGTCTACGTAGTCAGTTCTTTATTGATTATGGCGTG",
+      "length_nt": 300,
+      "gc_pct": 47.0,
+      "sha256": "b7cf056f1efe06c66985155ba446f87e67277002a5ade551a7f433712567d684",
+      "retrieved_utc": "2026-11-05T04:33:33+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[3038406:3040464](-)",
+      "feature_strand": "minus",
+      "feature_length_nt": 2058,
+      "feature_gene": [
+        "invA"
+      ],
+      "feature_product": [
+        "invasion protein"
+      ],
+      "feature_locus_tag": [
+        "STM2896"
+      ],
+      "window_offset_in_feature": 879,
+      "window_end_in_feature": 1179
+    },
+    {
+      "id": "Human_ACTB_Control",
+      "accession_requested": "NM_001101.5",
+      "accession_retrieved": "NM_001101.5",
+      "record_description": "Homo sapiens actin beta (ACTB), mRNA",
+      "record_length_nt": 1812,
+      "organism": "Homo sapiens",
+      "category": "Human Diagnostic Control",
+      "gene_label": "Beta-actin (ACTB)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "GTGCTATCCCTGTACGCCTCTGGCCGTACCACTGGCATCGTGATGGACTCCGGTGACGGGGTCACCCACACTGTGCCCATCTACGAGGGGTATGCCCTCCCCCATGCCATCCTGCGTCTGGACCTGGCTGGCCGGGACCTGACTGACTACCTCATGAAGATCCTCACCGAGCGCGGCTACAGCTTCACCACCACGGCCGAGCGGGAAATCGTGCGTGACATTAAGGAGAAGCTGTGCTACGTCGCCCTGGACTTCGAGCAAGAGATGGCCACGGCTGCTTCCAGCTCCTCCCTGGAGAAG",
+      "length_nt": 300,
+      "gc_pct": 62.0,
+      "sha256": "88e1ec039dafb51658066975559998e2e8a1b527e980a064976ada2f6c2aebba",
+      "retrieved_utc": "2026-11-05T04:33:33+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[84:1212](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 1128,
+      "feature_gene": [
+        "ACTB"
+      ],
+      "feature_product": [
+        "actin, cytoplasmic 1"
+      ],
+      "feature_locus_tag": [],
+      "window_offset_in_feature": 414,
+      "window_end_in_feature": 714
+    },
+    {
+      "id": "Human_GAPDH_Control",
+      "accession_requested": "NM_002046.7",
+      "accession_retrieved": "NM_002046.7",
+      "record_description": "Homo sapiens glyceraldehyde-3-phosphate dehydrogenase (GAPDH), transcript variant 1, mRNA",
+      "record_length_nt": 1285,
+      "organism": "Homo sapiens",
+      "category": "Human Diagnostic Control",
+      "gene_label": "GAPDH",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "GTCATCATCTCTGCCCCCTCTGCTGATGCCCCCATGTTCGTCATGGGTGTGAACCATGAGAAGTATGACAACAGCCTCAAGATCATCAGCAATGCCTCCTGCACCACCAACTGCTTAGCACCCCTGGCCAAGGTCATCCATGACAACTTTGGTATCGTGGAAGGACTCATGACCACAGTCCATGCCATCACTGCCACCCAGAAGACTGTGGATGGCCCCTCCGGGAAACTGTGGCGTGATGGCCGCGGGGCTCTCCAGAACATCATCCCTGCCTCTACTGGCGCTGCCAAGGCTGTGGGC",
+      "length_nt": 300,
+      "gc_pct": 57.33,
+      "sha256": "8336003240c2b6f528353a2ad850d6b68570bdcf939d5e7fbcd526b06f7488ed",
+      "retrieved_utc": "2026-11-05T04:33:33+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[76:1084](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 1008,
+      "feature_gene": [
+        "GAPDH"
+      ],
+      "feature_product": [
+        "glyceraldehyde-3-phosphate dehydrogenase isoform 1"
+      ],
+      "feature_locus_tag": [],
+      "window_offset_in_feature": 354,
+      "window_end_in_feature": 654
+    },
+    {
+      "id": "Human_B2M_Control",
+      "accession_requested": "NM_004048.4",
+      "accession_retrieved": "NM_004048.4",
+      "record_description": "Homo sapiens beta-2-microglobulin (B2M), mRNA",
+      "record_length_nt": 943,
+      "organism": "Homo sapiens",
+      "category": "Human Diagnostic Control",
+      "gene_label": "Beta-2-microglobulin (B2M)",
+      "match_note": "1 feature(s) matched; took copy_index 0",
+      "sequence": "GCGCTACTCTCTCTTTCTGGCCTGGAGGCTATCCAGCGTACTCCAAAGATTCAGGTTTACTCACGTCATCCAGCAGAGAATGGAAAGTCAAATTTCCTGAATTGCTATGTGTCTGGGTTTCATCCATCCGACATTGAAGTTGACTTACTGAAGAATGGAGAGAGAATTGAAAAAGTGGAGCATTCAGACTTGTCTTTCAGCAAGGACTGGTCTTTCTATCTCTTGTACTACACTGAATTCACCCCCACTGAAAAAGATGAGTATGCCTGCCGTGTGAACCATGTGACTTTGTCACAGCCC",
+      "length_nt": 300,
+      "gc_pct": 45.0,
+      "sha256": "d267d0a9983241b7bc17d4c2b0bd26032010972f397f72eea3507e78a3fc5c64",
+      "retrieved_utc": "2026-11-05T04:33:33+00:00",
+      "entrez_email_provided": false,
+      "feature_type": "CDS",
+      "feature_location": "[30:390](+)",
+      "feature_strand": "plus",
+      "feature_length_nt": 360,
+      "feature_gene": [
+        "B2M"
+      ],
+      "feature_product": [
+        "beta-2-microglobulin precursor"
+      ],
+      "feature_locus_tag": [],
+      "window_offset_in_feature": 30,
+      "window_end_in_feature": 330
+    }
+  ]
+}
