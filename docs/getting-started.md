@@ -64,14 +64,14 @@ sudo apt-get update
 sudo apt-get install -y vienna-rna ncbi-blast+ build-essential
 
 # Install PrimerLab
-pip install git+https://github.com/CORE-Lab-Research/primerlab.git@v1.2.0
+pip install git+https://github.com/CORE-Lab-Research/primerlab.git@v1.3.0
 ```
 
 **macOS:**
 
 ```bash
 brew install viennarna blast
-pip install git+https://github.com/CORE-Lab-Research/primerlab.git@v1.2.0
+pip install git+https://github.com/CORE-Lab-Research/primerlab.git@v1.3.0
 ```
 
 **Windows:**
@@ -94,7 +94,7 @@ pip install -e ".[dev]"
 
 ```bash
 primerlab --version
-# Output: PrimerLab v1.2.0
+# Output: PrimerLab v1.3.0
 
 primerlab health
 # Shows dependency status (ViennaRNA, BLAST, Primer3)

@@ -3,6 +3,8 @@ import pytest
 import subprocess
 import sys
 
+import primerlab
+
 
 def run_cli(*args):
     """Helper to run CLI commands."""
@@ -44,7 +46,7 @@ class TestCLICommands:
         """Version command should show version number."""
         result = run_cli("--version")
         assert result.returncode == 0
-        assert "1.2" in result.stdout
+        assert primerlab.__version__ in result.stdout
 
     def test_run_pcr_help(self):
         """run pcr --help should work."""
@@ -129,7 +131,7 @@ class TestCLIHealth:
         """health should show PrimerLab version."""
         result = run_cli("health")
         output = result.stdout + result.stderr
-        assert "PrimerLab" in output or "1.2" in output
+        assert "PrimerLab" in output or primerlab.__version__ in output
 
 
 class TestCLIInit:

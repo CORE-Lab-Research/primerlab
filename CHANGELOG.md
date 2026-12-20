@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-20
+
 ### Changed
 
 - **Renamed to PrimerLab.** The PyPI package is now `primerlab`
@@ -24,6 +26,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `qc.ranking_mode` config option (`quality` or `penalty`).
 - Reproducible manuscript benchmarks in `benchmarks/`, built from NCBI records
   with recorded provenance and a validation gate.
+- Snap package (`snap/snapcraft.yaml`, core24, strict confinement) bundling
+  BLAST+ and ViennaRNA.
+- `primerlab-genomic` on PyPI is now a transitional package that installs
+  `primerlab`, so existing `pip install primerlab-genomic` commands keep working.
+
+### Fixed
+
+- **A failed off-target search no longer reports perfect specificity.** When
+  `blastn` could not run, the off-target check returned a score of 100 and
+  grade A. It now marks the search as failed, grades it `N/A`, flags the pair
+  as not specific, and `primerlab blast` exits with status 1.
+- FASTA files passed as a BLAST database are indexed with `makeblastdb`
+  automatically and cached under `~/.primerlab/blastdb/`. Previously they were
+  handed to `blastn` unindexed and every search failed.
+- `primerlab run --blast --blast-db <db>` now runs the off-target check; the
+  flags were accepted but ignored. The result is written to `result.json`.
+- PDF reports work from an installed package: the report templates are now
+  included in the wheel, and the declared PDF dependency is `xhtml2pdf`, the
+  library the code actually uses, instead of WeasyPrint.
+- Output from `primerlab blast` is no longer lost when stdout is a pipe.
 
 ## [1.1.0] - 2026-04-27 - Thermodynamic Engine & Advanced Primer3 Features
 

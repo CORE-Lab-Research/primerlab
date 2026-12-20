@@ -82,7 +82,7 @@ Learn more: [System Architecture](/docs/concepts/architecture)
 
 ## Version
 
-Current version: **v1.2.0**
+Current version: **v1.3.0**
 
 See [Changelog](/docs/changelog) for version history.
 

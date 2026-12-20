@@ -9,9 +9,9 @@ A modular bioinformatics framework for automated **primer and probe design**, bu
 [![Docs](https://img.shields.io/badge/docs-Mintlify-0D9488.svg)](https://primerlab-genomic.mintlify.app/)
 [![DeepWiki](https://img.shields.io/badge/docs-DeepWiki-blue.svg)](https://deepwiki.com/CORE-Lab-Research/primerlab)
 [![PyPI](https://img.shields.io/pypi/v/primerlab.svg)](https://pypi.org/project/primerlab/)
-[![Status](https://img.shields.io/badge/status-v1.2.0-brightgreen.svg)](https://github.com/CORE-Lab-Research/primerlab/releases/tag/v1.2.0)
+[![Status](https://img.shields.io/badge/status-v1.3.0-brightgreen.svg)](https://github.com/CORE-Lab-Research/primerlab/releases/tag/v1.3.0)
 
-> 🔰 **Latest Release**: [**v1.2.0 - Stable Release**](https://github.com/CORE-Lab-Research/primerlab/releases/tag/v1.2.0) 🎉
+> 🔰 **Latest Release**: [**v1.3.0 - Stable Release**](https://github.com/CORE-Lab-Research/primerlab/releases/tag/v1.3.0) 🎉
 
 ---
 
@@ -75,11 +75,11 @@ pip install primerlab
 
 ```bash
 # Pull and run
-docker pull ghcr.io/core-lab-research/primerlab:1.2.0
-docker run ghcr.io/core-lab-research/primerlab:1.2.0 --version
+docker pull ghcr.io/core-lab-research/primerlab:1.3.0
+docker run ghcr.io/core-lab-research/primerlab:1.3.0 --version
 
 # Run with your config
-docker run -v $(pwd):/data ghcr.io/core-lab-research/primerlab:1.2.0 run pcr --config /data/config.yaml
+docker run -v $(pwd):/data ghcr.io/core-lab-research/primerlab:1.3.0 run pcr --config /data/config.yaml
 ```
 
 #### Option 3: From Source (For Development)
@@ -389,7 +389,14 @@ primerlab/
 
 ## 📌 Development Status
 
-### ✅ **v1.2.0** (Current)
+### ✅ **v1.3.0** (Current)
+
+* **Renamed to PrimerLab** - `pip install primerlab`; the old `primerlab-genomic` name still installs it
+* **Off-target fixes** - a failed BLAST search is reported as a failure instead of a perfect specificity score; FASTA databases are indexed automatically; `run --blast` now runs the check
+* **PDF reports** work from an installed package
+* **Snap package** for Ubuntu and other Linux distributions
+
+### v1.2.0
 
 * **Thermodynamic & Re-ranking Fixes**:
   * Unit normalization for ΔG (cal/mol to kcal/mol)

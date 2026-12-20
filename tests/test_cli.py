@@ -4,6 +4,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import primerlab
+
 
 def get_output(result):
     """Combine stdout and stderr for checking."""
@@ -21,7 +23,7 @@ class TestCLIVersion:
             text=True
         )
         assert result.returncode == 0
-        assert "1.2.0" in result.stdout
+        assert primerlab.__version__ in result.stdout
     
     def test_version_subcommand(self):
         """Test version subcommand."""
@@ -31,7 +33,7 @@ class TestCLIVersion:
             text=True
         )
         assert result.returncode == 0
-        assert "1.2.0" in result.stdout
+        assert primerlab.__version__ in result.stdout
 
 
 class TestCLIHealth:

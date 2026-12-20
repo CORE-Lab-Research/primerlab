@@ -19,7 +19,7 @@ echo "============================================="
 # 1. Docker Build
 echo -e "\n[1/2] Building Docker Image..."
 if command -v docker &> /dev/null; then
-    docker build -t primerlab:latest -t primerlab:1.2.0 .
+    docker build -t primerlab:latest -t primerlab:1.3.0 .
     echo "✅ Docker image 'primerlab:latest' successfully built."
 else
     echo "⚠️ Docker is not installed or running. Skipping Docker build."

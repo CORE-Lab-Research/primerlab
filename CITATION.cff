@@ -6,8 +6,8 @@ authors:
     email: "engkinandatama@outlook.com"
     affiliation: "BEAMS Lab / BRC INBIO"
 title: "PrimerLab: A modular bioinformatics framework for automated primer and probe design"
-version: 1.2.0
-date-released: 2026-08-15
+version: 1.3.0
+date-released: 2026-12-20
 url: "https://github.com/CORE-Lab-Research/primerlab"
 repository-code: "https://github.com/CORE-Lab-Research/primerlab"
 license: GPL-2.0
