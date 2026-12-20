@@ -148,3 +148,8 @@ benchmarks/__pycache__/
 stage/
 prime/
 *.snap
+
+# Local scratch scripts and their output
+scratch/
+scratch_*.py
+/test_report.pdf

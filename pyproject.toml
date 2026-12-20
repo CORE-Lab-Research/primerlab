@@ -64,6 +64,7 @@ namespaces = false
 primerlab = ["config/*.yaml", "config/*.json", "core/report/templates/*.j2"]
 
 [tool.pytest.ini_options]
+testpaths = ["tests"]
 markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
 ]
