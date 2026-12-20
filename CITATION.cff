@@ -4,7 +4,6 @@ authors:
   - family-names: "Nandatama"
     given-names: "Engki"
     email: "engkinandatama@outlook.com"
-    affiliation: "BEAMS Lab / BRC INBIO"
 title: "PrimerLab: A modular bioinformatics framework for automated primer and probe design"
 version: 1.3.0
 date-released: 2026-12-20
