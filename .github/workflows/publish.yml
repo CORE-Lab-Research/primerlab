@@ -56,7 +56,7 @@ jobs:
           name: python-package-distributions
           path: dist/
 
+      # Trusted Publishing (OIDC): PyPI trusts this repository, workflow and
+      # environment, so no API token is stored or passed.
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          password: ${{ secrets.PYPI_API_TOKEN }}
