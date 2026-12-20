@@ -2,7 +2,7 @@ name: primerlab
 title: PrimerLab
 base: core24
 adopt-info: primerlab
-summary: Automated primer and probe design for PCR, qPCR and CRISPR
+summary: Automated primer and probe design for PCR, qPCR and RAA/RPA assays
 description: |
   PrimerLab is a modular bioinformatics framework for automated
   primer and probe design, with thermodynamic QC, off-target checks and
