@@ -7,7 +7,6 @@ while the code imports xhtml2pdf, so PDF reports failed after pip install.
 
 import fnmatch
 import logging
-import tomllib
 from pathlib import Path
 
 import pytest
@@ -20,6 +19,10 @@ PACKAGE_DIR = Path(primerlab.__file__).resolve().parent
 
 
 def _pyproject():
+    try:
+        import tomllib
+    except ModuleNotFoundError:  # Python 3.10
+        tomllib = pytest.importorskip("tomli")
     with open(ROOT / "pyproject.toml", "rb") as handle:
         return tomllib.load(handle)
 
