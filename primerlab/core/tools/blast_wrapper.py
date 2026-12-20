@@ -8,9 +8,10 @@ Provides auto-detection, blastn queries, and database creation.
 import subprocess
 import shutil
 import tempfile
+import hashlib
 import os
 from pathlib import Path
-from typing import Optional, Dict, Any, List
+from typing import Optional, Dict, Any, List, Tuple
 from dataclasses import dataclass
 
 from primerlab.core.logger import get_logger
@@ -32,6 +33,28 @@ DEFAULT_BLAST_PARAMS = {
                             # (60% of ~30 bp primer = 18 bp minimum alignment, below Tm
                             # threshold for stable extension at PCR/RAA temperatures)
 }
+
+# Files that mark a path prefix as an existing nucleotide BLAST database
+# (alias, v4 index, v5 index).
+_BLAST_DB_MARKERS = (".nal", ".nin", ".ndb")
+
+# Indexes built from user FASTA files live here, not next to the FASTA,
+# so read-only data directories still work.
+BLAST_DB_CACHE_DIR = Path.home() / ".primerlab" / "blastdb"
+
+
+def _is_blast_database(prefix: str) -> bool:
+    return any(Path(prefix + marker).exists() for marker in _BLAST_DB_MARKERS)
+
+
+def _is_fasta_file(path: Path) -> bool:
+    if not path.is_file():
+        return False
+    with open(path, "r", errors="replace") as handle:
+        for line in handle:
+            if line.strip():
+                return line.lstrip().startswith(">")
+    return False
 
 
 @dataclass
@@ -159,6 +182,20 @@ class BlastWrapper:
         search_params = {**self.params}
         if params:
             search_params.update(params)
+
+        if not remote:
+            resolved, error = self.resolve_database(database)
+            if error:
+                return BlastResult(
+                    query_id=query_id,
+                    query_seq=query_seq,
+                    query_length=len(query_seq),
+                    method=AlignmentMethod.BLAST,
+                    database=database,
+                    success=False,
+                    error=error
+                )
+            database = resolved
 
         # Create temp file for query
         with tempfile.NamedTemporaryFile(mode='w', suffix='.fasta', delete=False) as f:
@@ -291,6 +328,55 @@ class BlastWrapper:
         hits.sort(key=lambda h: -h.bit_score)
 
         return hits
+
+    def resolve_database(self, database: str) -> Tuple[str, Optional[str]]:
+        """
+        Turn a database argument into something blastn can open.
+
+        An existing BLAST database is used as is. A FASTA file without an
+        index is indexed once into BLAST_DB_CACHE_DIR, keyed on its path,
+        size and modification time, so edits to the FASTA trigger a rebuild.
+        Anything else (e.g. a database name on BLASTDB) is passed through
+        for blastn to resolve.
+
+        Returns:
+            (database, error): error is None on success
+        """
+        if _is_blast_database(database):
+            return database, None
+
+        fasta = Path(database)
+        if not _is_fasta_file(fasta):
+            return database, None
+
+        stat = fasta.stat()
+        key_source = f"{fasta.resolve()}|{stat.st_size}|{stat.st_mtime_ns}"
+        key = hashlib.sha256(key_source.encode()).hexdigest()[:16]
+        db_dir = BLAST_DB_CACHE_DIR / key
+        db_prefix = str(db_dir / fasta.stem)
+
+        if _is_blast_database(db_prefix):
+            return db_prefix, None
+
+        logger.info(f"Indexing FASTA for BLAST: {fasta} -> {db_dir}")
+        BLAST_DB_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        build_dir = Path(tempfile.mkdtemp(prefix=f".{key}-", dir=BLAST_DB_CACHE_DIR))
+        try:
+            if not self.make_database(str(fasta), db_name=str(build_dir / fasta.stem)):
+                return database, (
+                    f"Could not build a BLAST database from {fasta} "
+                    "(makeblastdb failed; see log for details)"
+                )
+            try:
+                os.replace(build_dir, db_dir)
+            except OSError:
+                # Another process finished the same index first.
+                if not _is_blast_database(db_prefix):
+                    raise
+        finally:
+            shutil.rmtree(build_dir, ignore_errors=True)
+
+        return db_prefix, None
 
     def make_database(
         self,
