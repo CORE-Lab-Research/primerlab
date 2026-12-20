@@ -1,0 +1,63 @@
+# Publishes the transitional "primerlab-genomic" package from
+# legacy/primerlab-genomic. Run it by hand after a primerlab release that
+# the shim should point to; it is not tied to GitHub Releases.
+#
+# Uses PyPI Trusted Publishing: the primerlab-genomic project trusts this
+# repository, this workflow file and the "pypi" environment.
+
+name: Publish legacy primerlab-genomic
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build transitional package
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install build twine
+
+      - name: Build package
+        working-directory: legacy/primerlab-genomic
+        run: python -m build
+
+      - name: Check package
+        working-directory: legacy/primerlab-genomic
+        run: twine check dist/*
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: legacy-distributions
+          path: legacy/primerlab-genomic/dist/
+
+  publish-pypi:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/primerlab-genomic/
+    permissions:
+      id-token: write
+
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: legacy-distributions
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

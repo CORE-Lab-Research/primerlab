@@ -1,0 +1,31 @@
+# Transitional package: the project was renamed to "primerlab" in 1.3.0.
+# This distribution contains no code; installing it installs primerlab.
+# Published by .github/workflows/publish-legacy.yml.
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "primerlab-genomic"
+version = "1.3.0"
+description = "Renamed to primerlab. Installing this package installs primerlab."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "GPL-2.0"}
+authors = [
+    {name = "Engki Nandatama", email = "engkinandatama@outlook.com"}
+]
+dependencies = ["primerlab>=1.3.0"]
+classifiers = [
+    "Development Status :: 7 - Inactive",
+    "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Homepage = "https://github.com/CORE-Lab-Research/primerlab"
+"New package" = "https://pypi.org/project/primerlab/"
+
+[tool.setuptools]
+packages = []
