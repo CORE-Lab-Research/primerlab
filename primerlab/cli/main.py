@@ -1583,12 +1583,34 @@ def main():
                     overrides["parameters"] = {}
                 overrides["parameters"]["add_sites"] = args.add_sites.split(",")
 
+            if getattr(args, "blast", False) or getattr(args, "blast_db", None):
+                overrides["offtarget"] = {}
+                if args.blast:
+                    overrides["offtarget"]["enabled"] = True
+                if args.blast_db:
+                    overrides["offtarget"]["database"] = args.blast_db
+
             # 3. Load Configuration
             config = load_and_merge_config(
                 workflow=args.workflow,
                 user_config_path=args.config,
                 cli_overrides=overrides
             )
+
+            offtarget_cfg = config.get("offtarget") or {}
+            if offtarget_cfg.get("enabled"):
+                if args.workflow != "pcr":
+                    logger.error(
+                        f"Off-target check (--blast / offtarget.enabled) is only "
+                        f"implemented for the pcr workflow, not '{args.workflow}'."
+                    )
+                    sys.exit(2)
+                if not offtarget_cfg.get("database"):
+                    logger.error(
+                        "Off-target check requested but no database given. "
+                        "Use --blast-db <FASTA or BLAST DB> or set offtarget.database."
+                    )
+                    sys.exit(2)
 
             logger.info("Configuration loaded successfully.")
             logger.debug(f"Final Config: {config}")

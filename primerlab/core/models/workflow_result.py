@@ -27,6 +27,8 @@ class WorkflowResult:
 
     # In-silico validation summary
     insilico_validation: Optional[Dict[str, Any]] = None
+    # Off-target (BLAST) check summary, set when the check was requested
+    offtarget_check: Optional[Dict[str, Any]] = None
 
     # Internal diagnostics
     raw: Dict[str, Any] = field(default_factory=dict, repr=False)
@@ -48,4 +50,6 @@ class WorkflowResult:
         }
         if self.insilico_validation is not None:
             res["insilico_validation"] = self.insilico_validation
+        if self.offtarget_check is not None:
+            res["offtarget_check"] = self.offtarget_check
         return res
