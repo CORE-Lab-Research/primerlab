@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/schema.json",
-  "name": "PrimerLab Genomic",
+  "name": "PrimerLab",
   "logo": {
     "light": "docs/assets/logo.svg",
     "dark": "docs/assets/logo.svg"
@@ -15,11 +15,11 @@
   "topbarLinks": [
     {
       "name": "GitHub",
-      "url": "https://github.com/engkinandatama/primerlab-genomic"
+      "url": "https://github.com/CORE-Lab-Research/primerlab"
     },
     {
       "name": "PyPI",
-      "url": "https://pypi.org/project/primerlab-genomic/"
+      "url": "https://pypi.org/project/primerlab/"
     }
   ],
   "navigation": {
@@ -176,6 +176,6 @@
     ]
   },
   "footerSocials": {
-    "github": "https://github.com/engkinandatama/primerlab-genomic"
+    "github": "https://github.com/CORE-Lab-Research/primerlab"
   }
 }

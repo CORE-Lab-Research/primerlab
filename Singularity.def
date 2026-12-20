@@ -3,7 +3,7 @@ From: python:3.12-slim-bookworm
 
 %labels
     Maintainer Engki Nandatama <engkinandatama@outlook.com>
-    Description PrimerLab Genomic - Automated Primer and Probe Design (Singularity/Apptainer Container)
+    Description PrimerLab - Automated Primer and Probe Design (Singularity/Apptainer Container)
     Version 1.2.0
 
 %setup
@@ -35,7 +35,7 @@ From: python:3.12-slim-bookworm
     exec primerlab "$@"
 
 %help
-    PrimerLab Genomic - Automated Primer and Probe Design Container.
+    PrimerLab - Automated Primer and Probe Design Container.
     
     To run PCR design:
         singularity run primerlab.sif run pcr --config config.yaml

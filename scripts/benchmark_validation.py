@@ -1,5 +1,5 @@
 """
-In-Silico Benchmark & Quality Evaluation Script for PrimerLab Genomic.
+In-Silico Benchmark & Quality Evaluation Script for PrimerLab.
 
 This script evaluates and compares primer design outcomes across representative
 pathogen target sequences (e.g., SARS-CoV-2, Dengue, Mpox, Influenza A) to demonstrate:
@@ -43,7 +43,7 @@ def run_benchmark():
     summary = []
     
     print("=" * 70)
-    print("PrimerLab Genomic: In-Silico Benchmarking & Validation")
+    print("PrimerLab: In-Silico Benchmarking & Validation")
     print("=" * 70)
     
     for name, seq in TEST_TARGETS.items():

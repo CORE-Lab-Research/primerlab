@@ -1,23 +1,23 @@
-# 🧬 PrimerLab Genomic
+# 🧬 PrimerLab
 
 A modular bioinformatics framework for automated **primer and probe design**, built with clean architecture and reproducible workflows.
 
 [![Python](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-GPLv2-blue.svg)](LICENSE)
-[![Tests](https://github.com/engkinandatama/primerlab-genomic/actions/workflows/test.yml/badge.svg)](https://github.com/engkinandatama/primerlab-genomic/actions/workflows/test.yml)
-[![Docker](https://img.shields.io/badge/docker-ghcr.io-blue.svg)](https://github.com/engkinandatama/primerlab-genomic/pkgs/container/primerlab-genomic)
+[![Tests](https://github.com/CORE-Lab-Research/primerlab/actions/workflows/test.yml/badge.svg)](https://github.com/CORE-Lab-Research/primerlab/actions/workflows/test.yml)
+[![Docker](https://img.shields.io/badge/docker-ghcr.io-blue.svg)](https://github.com/CORE-Lab-Research/primerlab/pkgs/container/primerlab)
 [![Docs](https://img.shields.io/badge/docs-Mintlify-0D9488.svg)](https://primerlab-genomic.mintlify.app/)
-[![DeepWiki](https://img.shields.io/badge/docs-DeepWiki-blue.svg)](https://deepwiki.com/engkinandatama/primerlab-genomic)
-[![PyPI](https://img.shields.io/pypi/v/primerlab-genomic.svg)](https://pypi.org/project/primerlab-genomic/)
-[![Status](https://img.shields.io/badge/status-v1.2.0-brightgreen.svg)](https://github.com/engkinandatama/primerlab-genomic/releases/tag/v1.2.0)
+[![DeepWiki](https://img.shields.io/badge/docs-DeepWiki-blue.svg)](https://deepwiki.com/CORE-Lab-Research/primerlab)
+[![PyPI](https://img.shields.io/pypi/v/primerlab.svg)](https://pypi.org/project/primerlab/)
+[![Status](https://img.shields.io/badge/status-v1.2.0-brightgreen.svg)](https://github.com/CORE-Lab-Research/primerlab/releases/tag/v1.2.0)
 
-> 🔰 **Latest Release**: [**v1.2.0 - Stable Release**](https://github.com/engkinandatama/primerlab-genomic/releases/tag/v1.2.0) 🎉
+> 🔰 **Latest Release**: [**v1.2.0 - Stable Release**](https://github.com/CORE-Lab-Research/primerlab/releases/tag/v1.2.0) 🎉
 
 ---
 
 ## 📋 Overview
 
-**PrimerLab Genomic** is a Python-based toolkit for automated primer and probe design in molecular biology workflows.
+**PrimerLab** is a Python-based toolkit for automated primer and probe design in molecular biology workflows.
 It provides a structured and reproducible framework for:
 
 * **PCR** — Standard primer design with quality control
@@ -68,25 +68,25 @@ PrimerLab focuses on **deterministic, transparent bioinformatics**, following st
 #### Option 1: PyPI (Recommended)
 
 ```bash
-pip install primerlab-genomic
+pip install primerlab
 ```
 
 #### Option 2: Docker (No setup required)
 
 ```bash
 # Pull and run
-docker pull ghcr.io/engkinandatama/primerlab-genomic:1.0.0
-docker run ghcr.io/engkinandatama/primerlab-genomic:1.0.0 --version
+docker pull ghcr.io/core-lab-research/primerlab:1.2.0
+docker run ghcr.io/core-lab-research/primerlab:1.2.0 --version
 
 # Run with your config
-docker run -v $(pwd):/data ghcr.io/engkinandatama/primerlab-genomic:1.0.0 run pcr --config /data/config.yaml
+docker run -v $(pwd):/data ghcr.io/core-lab-research/primerlab:1.2.0 run pcr --config /data/config.yaml
 ```
 
 #### Option 3: From Source (For Development)
 
 ```bash
-git clone https://github.com/engkinandatama/primerlab-genomic.git
-cd primerlab-genomic
+git clone https://github.com/CORE-Lab-Research/primerlab.git
+cd primerlab
 pip install -e .
 ```
 
@@ -367,7 +367,7 @@ Run a workflow to generate your own report!
 ## 🏗️ Project Structure
 
 ```text
-primerlab-genomic/
+primerlab/
 ├── primerlab/
 │   ├── cli/              # Command-line interface
 │   ├── core/             # Reusable utilities
@@ -489,7 +489,7 @@ See the [LICENSE](LICENSE) file for details.
 
 > **Note on Dependencies:**
 > This project depends on [primer3-py](https://github.com/libnano/primer3-py) which is licensed under GPL-2.0.
-> As such, PrimerLab Genomic adopts the compatible GPL-2.0 license to ensure compliance and freedom for end users.
+> As such, PrimerLab adopts the compatible GPL-2.0 license to ensure compliance and freedom for end users.
 
 © 2025–present — **Engki Nandatama**
 
@@ -506,4 +506,4 @@ See the [LICENSE](LICENSE) file for details.
 
 For issues, suggestions, or contributions:
 
-➡️ **[Open an issue on GitHub](https://github.com/engkinandatama/primerlab-genomic/issues)**
+➡️ **[Open an issue on GitHub](https://github.com/CORE-Lab-Research/primerlab/issues)**

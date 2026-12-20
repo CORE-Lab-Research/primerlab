@@ -19,7 +19,7 @@ Before starting, ensure you have:
 1. **PrimerLab installed:**
 
    ```bash
-   pip install primerlab-genomic
+   pip install primerlab
    ```
 
 2. **Dependencies verified:**

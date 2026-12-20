@@ -1,4 +1,4 @@
-# 🔬 Audit: Primer3 Coverage di PrimerLab Genomic
+# 🔬 Audit: Primer3 Coverage di PrimerLab
 
 > **Tujuan**: Identifikasi fungsi/parameter Primer3 yang belum di-wrap, dan rekomendasi prioritas implementasi.
 

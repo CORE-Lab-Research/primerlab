@@ -1,5 +1,5 @@
 # =============================================================================
-# PrimerLab Genomic - Multi-stage Dockerfile
+# PrimerLab - Multi-stage Dockerfile
 # v0.9.0 - Cross-platform container with all dependencies
 # =============================================================================
 
@@ -29,7 +29,7 @@ RUN pip install --no-cache-dir build && \
 FROM python:3.12-slim-bookworm AS runtime
 
 LABEL maintainer="Engki Nandatama <engkinandatama@outlook.com>"
-LABEL description="PrimerLab Genomic - Automated Primer and Probe Design"
+LABEL description="PrimerLab - Automated Primer and Probe Design"
 LABEL version="1.0.0"
 
 WORKDIR /app

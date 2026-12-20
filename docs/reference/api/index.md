@@ -9,7 +9,7 @@ PrimerLab provides a public Python API for programmatic access to primer design 
 ## Installation
 
 ```bash
-pip install primerlab-genomic
+pip install primerlab
 ```
 
 ## Quick Start

@@ -5,11 +5,11 @@ authors:
     given-names: "Engki"
     email: "engkinandatama@outlook.com"
     affiliation: "BEAMS Lab / BRC INBIO"
-title: "PrimerLab Genomic: A modular bioinformatics framework for automated primer and probe design"
+title: "PrimerLab: A modular bioinformatics framework for automated primer and probe design"
 version: 1.2.0
 date-released: 2026-08-15
-url: "https://github.com/engkinandatama/primerlab-genomic"
-repository-code: "https://github.com/engkinandatama/primerlab-genomic"
+url: "https://github.com/CORE-Lab-Research/primerlab"
+repository-code: "https://github.com/CORE-Lab-Research/primerlab"
 license: GPL-2.0
 keywords:
   - bioinformatics

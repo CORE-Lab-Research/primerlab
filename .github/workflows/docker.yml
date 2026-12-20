@@ -61,7 +61,7 @@ jobs:
 
 # =============================================================================
 # Usage:
-#   - Push a tag: git tag v0.9.0 && git push origin v0.9.0
-#   - Image available at: ghcr.io/engkinandatama/primerlab-genomic:0.9.0
-#   - Pull: docker pull ghcr.io/engkinandatama/primerlab-genomic:latest
+#   - Push a tag: git tag v1.2.0 && git push origin v1.2.0
+#   - Image available at: ghcr.io/core-lab-research/primerlab:1.2.0
+#   - Pull: docker pull ghcr.io/core-lab-research/primerlab:latest
 # =============================================================================

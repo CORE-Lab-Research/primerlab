@@ -17,7 +17,7 @@ description: "Modular bioinformatics framework for automated primer and probe de
 ## Installation
 
 ```bash
-pip install primerlab-genomic
+pip install primerlab
 ```
 
 Verify installation:
@@ -90,6 +90,6 @@ See [Changelog](/docs/changelog) for version history.
 
 ## Links
 
-* [GitHub Repository](https://github.com/engkinandatama/primerlab-genomic)
-* [PyPI Package](https://pypi.org/project/primerlab-genomic/)
-* [DeepWiki Docs](https://deepwiki.com/engkinandatama/primerlab-genomic)
+* [GitHub Repository](https://github.com/CORE-Lab-Research/primerlab)
+* [PyPI Package](https://pypi.org/project/primerlab/)
+* [DeepWiki Docs](https://deepwiki.com/CORE-Lab-Research/primerlab)

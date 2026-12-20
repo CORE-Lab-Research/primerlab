@@ -5,7 +5,7 @@
 > **Last updated**: 2026-01-09
 
 ```
-primerlab-genomic/
+primerlab/
 ├── primerlab/                      # Main package (132 Python files)
 │   ├── __init__.py                 # Package version (0.8.2)
 │   │

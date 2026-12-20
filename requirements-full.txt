@@ -1,5 +1,5 @@
 # =============================================================================
-# PrimerLab Genomic - Full Requirements
+# PrimerLab - Full Requirements
 # v0.9.1 - For pip users with system dependencies
 # =============================================================================
 #

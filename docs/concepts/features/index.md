@@ -2,7 +2,7 @@
 title: "Features"
 description: "Feature documentation: Features"
 ---
-Advanced features in PrimerLab Genomic.
+Advanced features in PrimerLab.
 
 ## Feature Overview
 

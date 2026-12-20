@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "primerlab-genomic"
+name = "primerlab"
 version = "1.2.0"
 description = "A modular, AI-friendly bioinformatics framework for automated primer and probe design."
 readme = "README.md"
@@ -48,9 +48,9 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/engkinandatama/primerlab-genomic"
-Repository = "https://github.com/engkinandatama/primerlab-genomic.git"
-Issues = "https://github.com/engkinandatama/primerlab-genomic/issues"
+Homepage = "https://github.com/CORE-Lab-Research/primerlab"
+Repository = "https://github.com/CORE-Lab-Research/primerlab.git"
+Issues = "https://github.com/CORE-Lab-Research/primerlab/issues"
 
 [project.scripts]
 primerlab = "primerlab.cli.main:main"

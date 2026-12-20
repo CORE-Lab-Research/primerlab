@@ -5,6 +5,26 @@ All notable changes to PrimerLab will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Renamed to PrimerLab.** The PyPI package is now `primerlab`
+  (`pip install primerlab`), matching the import name and the CLI command.
+  The repository moved to https://github.com/CORE-Lab-Research/primerlab
+  (old URLs redirect) and the container image to
+  `ghcr.io/core-lab-research/primerlab`.
+- **Candidate ranking now follows the quality score.** QC-passing candidates
+  are ordered by PrimerLab's composite quality score, with Primer3's penalty
+  only breaking ties. The same config can select a different primer pair than
+  1.2. Set `qc.ranking_mode: penalty` to restore the previous order.
+
+### Added
+
+- `qc.ranking_mode` config option (`quality` or `penalty`).
+- Reproducible manuscript benchmarks in `benchmarks/`, built from NCBI records
+  with recorded provenance and a validation gate.
+
 ## [1.1.0] - 2026-04-27 - Thermodynamic Engine & Advanced Primer3 Features
 
 ### Highlights

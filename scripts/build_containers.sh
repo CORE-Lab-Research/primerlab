@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# PrimerLab Genomic - Container Builder Script
+# PrimerLab - Container Builder Script
 # v1.2.0 - Local automation for Docker and Singularity builds
 # =============================================================================
 
@@ -13,7 +13,7 @@ PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$PROJECT_ROOT"
 
 echo "============================================="
-echo "🧬 PrimerLab Genomic Container Builder"
+echo "🧬 PrimerLab Container Builder"
 echo "============================================="
 
 # 1. Docker Build

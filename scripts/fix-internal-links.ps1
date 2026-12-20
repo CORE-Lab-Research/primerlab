@@ -72,7 +72,7 @@ function Fix-InternalLinks {
     $content = $content -replace '\]\([^)]*README\)', '](#)'
     
     # Fix ../../examples/ links to GitHub
-    $content = $content -replace '\]\(\.\./\.\./examples/[^)]*\)', '](https://github.com/engkinandatama/primerlab-genomic/tree/main/examples)'
+    $content = $content -replace '\]\(\.\./\.\./examples/[^)]*\)', '](https://github.com/CORE-Lab-Research/primerlab/tree/main/examples)'
     
     if ($content -ne $originalContent) {
         Set-Content -Path $filePath -Value $content -Encoding UTF8 -NoNewline

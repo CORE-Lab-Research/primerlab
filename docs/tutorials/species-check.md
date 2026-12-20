@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Species Specificity Check Tutorial"
 description: "Tutorial: Species Specificity Check Tutorial"
 ---
@@ -161,4 +161,4 @@ else:
 ## Next Steps
 
 - [Species Specificity Documentation](/docs/concepts/features/species-specificity)
-- [Example Files](https://github.com/engkinandatama/primerlab-genomic/tree/main/examples)
+- [Example Files](https://github.com/CORE-Lab-Research/primerlab/tree/main/examples)

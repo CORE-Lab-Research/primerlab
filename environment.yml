@@ -1,5 +1,5 @@
 # =============================================================================
-# PrimerLab Genomic - Conda Environment
+# PrimerLab - Conda Environment
 # v0.9.1 - Cross-platform environment for non-Docker users
 # =============================================================================
 # 
@@ -40,7 +40,7 @@ dependencies:
 
   # === Pip packages (if any conda unavailable) ===
   - pip:
-    - primerlab-genomic  # or install from local: pip install -e .
+    - primerlab  # or install from local: pip install -e .
 
 # =============================================================================
 # Notes:

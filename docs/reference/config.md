@@ -267,4 +267,4 @@ parameters:
 
 - [Getting Started](/docs/getting-started)
 - [CLI Reference](cli)
-- [Examples](https://github.com/engkinandatama/primerlab-genomic/tree/main/examples)
+- [Examples](https://github.com/CORE-Lab-Research/primerlab/tree/main/examples)

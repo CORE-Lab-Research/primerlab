@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Getting Started"
 description: "Install PrimerLab and run your first primer design"
 ---
@@ -19,10 +19,10 @@ PrimerLab offers multiple installation methods. Choose the one that best fits yo
 
 ```bash
 # Pull the image
-docker pull ghcr.io/engkinandatama/primerlab-genomic:latest
+docker pull ghcr.io/core-lab-research/primerlab:latest
 
 # Run with your config file
-docker run -v $(pwd):/data primerlab-genomic run pcr --config /data/config.yaml
+docker run -v $(pwd):/data ghcr.io/core-lab-research/primerlab run pcr --config /data/config.yaml
 ```
 
 No installation needed - everything is included!
@@ -33,8 +33,8 @@ No installation needed - everything is included!
 
 ```bash
 # Clone repository
-git clone https://github.com/engkinandatama/primerlab-genomic.git
-cd primerlab-genomic
+git clone https://github.com/CORE-Lab-Research/primerlab.git
+cd primerlab
 
 # Create environment (includes ViennaRNA, BLAST)
 conda env create -f environment.yml
@@ -64,14 +64,14 @@ sudo apt-get update
 sudo apt-get install -y vienna-rna ncbi-blast+ build-essential
 
 # Install PrimerLab
-pip install git+https://github.com/engkinandatama/primerlab-genomic.git@v0.9.0
+pip install git+https://github.com/CORE-Lab-Research/primerlab.git@v1.2.0
 ```
 
 **macOS:**
 
 ```bash
 brew install viennarna blast
-pip install git+https://github.com/engkinandatama/primerlab-genomic.git@v0.9.0
+pip install git+https://github.com/CORE-Lab-Research/primerlab.git@v1.2.0
 ```
 
 **Windows:**
@@ -83,8 +83,8 @@ Use WSL (Windows Subsystem for Linux) and follow Linux instructions.
 ### Option 4: From Source (Development)
 
 ```bash
-git clone https://github.com/engkinandatama/primerlab-genomic.git
-cd primerlab-genomic
+git clone https://github.com/CORE-Lab-Research/primerlab.git
+cd primerlab
 pip install -e ".[dev]"
 ```
 
@@ -94,7 +94,7 @@ pip install -e ".[dev]"
 
 ```bash
 primerlab --version
-# Output: PrimerLab v0.9.0
+# Output: PrimerLab v1.2.0
 
 primerlab health
 # Shows dependency status (ViennaRNA, BLAST, Primer3)
@@ -169,4 +169,4 @@ sudo apt-get install ncbi-blast+
 
 - [CLI Reference](/docs/reference/cli) - All available commands
 - [Configuration](/docs/reference/config) - Config file options
-- [Examples](https://github.com/engkinandatama/primerlab-genomic/tree/main/examples) - Example configurations
+- [Examples](https://github.com/CORE-Lab-Research/primerlab/tree/main/examples) - Example configurations

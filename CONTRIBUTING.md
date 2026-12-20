@@ -32,8 +32,8 @@ PrimerLab follows strict architecture and coding standards. Before contributing,
 
 ```bash
 # Clone
-git clone https://github.com/engkinandatama/primerlab-genomic.git
-cd primerlab-genomic
+git clone https://github.com/CORE-Lab-Research/primerlab.git
+cd primerlab
 
 # Virtual environment (Linux/WSL recommended)
 python3 -m venv ~/primerlab_venv
@@ -63,7 +63,7 @@ If you're using AI coding assistants, please also review:
 
 ## Questions?
 
-Open an [issue](https://github.com/engkinandatama/primerlab-genomic/issues) or check the [troubleshooting guide](docs/troubleshooting.md).
+Open an [issue](https://github.com/CORE-Lab-Research/primerlab/issues) or check the [troubleshooting guide](docs/troubleshooting.md).
 
 ---
 

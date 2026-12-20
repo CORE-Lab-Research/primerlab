@@ -12,8 +12,8 @@ module load gcc/11.2.0
 ## 2. Cloning Repository
 Clone repository dan pindah ke branch eksperimental RAA:
 ```bash
-git clone https://github.com/engkinandatama/primerlab-genomic.git
-cd primerlab-genomic
+git clone https://github.com/CORE-Lab-Research/primerlab.git
+cd primerlab
 git checkout feat/raa-multi-candidate-ranking
 ```
 

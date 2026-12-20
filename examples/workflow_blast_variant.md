@@ -6,7 +6,7 @@ Complete workflow demonstrating primer design → off-target check → variant a
 
 ```bash
 # Ensure dependencies are installed
-pip install primerlab-genomic
+pip install primerlab
 
 # On Linux/WSL, Biopython is included as fallback for BLAST
 # For best performance, install BLAST+:

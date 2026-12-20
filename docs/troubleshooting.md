@@ -12,7 +12,7 @@ Comprehensive solutions for common issues when using PrimerLab.
 **Cause**: The package is not installed or not in your PATH.
 **Solution**:
 
-1. Ensure you installed with pip: `pip install primerlab-genomic`
+1. Ensure you installed with pip: `pip install primerlab`
 2. Check if your Python `bin` directory is in your PATH.
 3. Try running via python: `python -m primerlab.cli.main --version`
 

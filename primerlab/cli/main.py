@@ -88,7 +88,7 @@ def _run_health_check():
         import urllib.request
 
 
-        url = "https://api.github.com/repos/engkinandatama/primerlab-genomic/releases/latest"
+        url = "https://api.github.com/repos/CORE-Lab-Research/primerlab/releases/latest"
         req = urllib.request.Request(url, headers={"User-Agent": "PrimerLab"})
 
         with urllib.request.urlopen(req, timeout=5) as response:
@@ -98,7 +98,7 @@ def _run_health_check():
             if latest_version and latest_version > __version__:
                 print(f"🆕 New version available: v{latest_version}")
                 print(f"   Current: v{__version__}")
-                print(f"   Update: pip install git+https://github.com/engkinandatama/primerlab-genomic.git@v{latest_version}")
+                print(f"   Update: pip install git+https://github.com/CORE-Lab-Research/primerlab.git@v{latest_version}")
             else:
                 print(f"✅ You are on the latest version (v{__version__})")
     except Exception as e:
