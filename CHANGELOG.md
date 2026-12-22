@@ -15,6 +15,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   so probes with weak hairpins were flagged as too stable (#3).
 - `primerlab dimer-matrix` had the same unit error: ΔG values were 1000 times
   too large, and ordinary primer sets were graded F.
+- `offtarget.evalue`, `offtarget.identity` and `offtarget.max_hits` were
+  ignored by the PCR workflow, and the E-value never reached `blastn` (#4).
+- The RAA summary printed a Primer3 penalty of 0.000 for every candidate and
+  called the penalty a score. It now shows the ranking score and the penalty,
+  and `summary.json` has both as `final_score` and `p3_penalty` (#13).
+- The update check compared versions as text, so 1.10 looked older than 1.9,
+  and suggested installing from git instead of PyPI (#5).
+- The Docker and Singularity images lacked `RNAfold` and `RNAcofold` (#6).
+
+### Changed
+
+- The license metadata uses the SPDX expression `GPL-2.0-only`; building from
+  source needs setuptools 77 or newer (#9).
+
+### Removed
+
+- `primerlab run crispr`, which was listed but never implemented (#8).
 
 ## [1.3.0] - 2026-12-20
 
