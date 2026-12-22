@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `primerlab raa` without `--config` failed outside a source checkout, because
+  the default config was looked up relative to the current directory (#12).
+- qPCR probe hairpin ΔG was compared in cal/mol against a kcal/mol threshold,
+  so probes with weak hairpins were flagged as too stable (#3).
+- `primerlab dimer-matrix` had the same unit error: ΔG values were 1000 times
+  too large, and ordinary primer sets were graded F.
+
 ## [1.3.0] - 2026-12-20
 
 ### Changed
