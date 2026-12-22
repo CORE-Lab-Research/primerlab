@@ -56,3 +56,35 @@ def test_qpcr_coordinate_logic(gapdh_sequence, test_output_dir):
     if result.primers:
         rev = result.primers["reverse"]
         assert rev.start < rev.end, "qPCR Reverse primer start should be < end"
+
+
+def _probe_qc(sequence):
+    from primerlab.core.models import Primer
+    from primerlab.workflows.qpcr.qc import qPCRQC
+
+    def primer(name, seq, tm):
+        return Primer(id=name, sequence=seq, tm=tm, gc=50.0, length=len(seq))
+
+    return qPCRQC({"qc": {"hairpin_dg_min": -3.0}}).evaluate_probe(
+        primer("probe", sequence, 70.0),
+        primer("fwd", "GTCTCCTCTGACTTCAACAGCG", 60.0),
+        primer("rev", "ACCACCCTGTTGCTGTAGCCAA", 60.0),
+    )
+
+
+def test_probe_hairpin_dg_is_in_kcal():
+    """A weak hairpin must not be flagged because of cal/mol units (#3)."""
+    weak = "GGCAAATTCCATGGCACCGTCAAGG"
+    result = _probe_qc(weak)
+
+    assert -3.0 < result["probe_dg"] < 0
+    assert result["probe_hairpin_ok"]
+    assert result["warnings"] == []
+
+
+def test_stable_probe_hairpin_is_still_flagged():
+    result = _probe_qc("GCGCGCGCTTTTGCGCGCGC")
+
+    assert -50 < result["probe_dg"] < -3.0
+    assert not result["probe_hairpin_ok"]
+    assert "kcal/mol" in result["warnings"][0]

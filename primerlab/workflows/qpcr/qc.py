@@ -69,12 +69,12 @@ class qPCRQC(BaseQC):
 
         # 2. Probe Secondary Structure (using ThermoAnalysis)
         probe_res = self.thermo.calc_hairpin(probe.sequence)
-        probe_dg = probe_res.dg
+        probe_dg = probe_res.dg / 1000.0  # cal/mol to kcal/mol
 
         probe_hairpin_ok = probe_dg >= self.hairpin_dg_min
 
         if not probe_hairpin_ok:
-            warnings.append(f"Probe hairpin ΔG ({probe_dg:.2f}) too stable (threshold: {self.hairpin_dg_min})")
+            warnings.append(f"Probe hairpin ΔG ({probe_dg:.2f} kcal/mol) too stable (threshold: {self.hairpin_dg_min})")
 
         return {
             "probe_tm_ok": probe_tm_ok,
