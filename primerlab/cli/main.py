@@ -3308,7 +3308,13 @@ qc:
                 rev = result.primers.get("reverse")
                 prb = result.primers.get("probe")
                 
-                print(f"\nBEST CANDIDATE (Score: {result.score:.2f})")
+                top = alternatives[0] if alternatives else {}
+                print("\nBEST CANDIDATE")
+                if top:
+                    print(
+                        f"Ranking score: {top['final_score']:.2f} | "
+                        f"Primer3 penalty: {top['p3_penalty']:.2f} (lower is better)"
+                    )
                 print(f"FWD: {fwd.sequence} (Tm: {fwd.tm:.1f}C)")
                 print(f"REV: {rev.sequence} (Tm: {rev.tm:.1f}C)")
                 if prb:
@@ -3337,12 +3343,13 @@ qc:
                 
                 # Top 5 Table
                 if len(alternatives) > 1:
-                    print("\nTOP CANDIDATES SUMMARY (Ranked by Primer3 Penalty, lower = better):")
-                    print(f"{'Rank':<5} {'P3 Penalty':<12} {'dG (Dim)':<12} {'Tm (F/R)':<14} {'Probe':<6} {'Size':<6} {'Deviations'}")
-                    print("-" * 75)
+                    print("\nTOP CANDIDATES SUMMARY (ordered by ranking score, lower = better):")
+                    print(f"{'Rank':<5} {'Rank Score':<12} {'P3 Penalty':<12} {'dG (Dim)':<12} {'Tm (F/R)':<14} {'Probe':<6} {'Size':<6} {'Deviations'}")
+                    print("-" * 88)
                     for i, alt in enumerate(alternatives[:5]):
                         rank = i + 1
-                        p3 = alt.get("score", 0)
+                        p3 = alt["p3_penalty"]
+                        final = alt["final_score"]
 
                         # Extract from nested structure
                         qc = alt.get("qc", {})
@@ -3363,7 +3370,7 @@ qc:
                         sz = alt.get("amplicon", {}).get("length", 0)
                         flag_str = f"{warnings_count} deviation(s)" if warnings_count > 0 else "Perfect Match"
 
-                        print(f"{rank:<5} {p3:<12.3f} {dg:<12.2f} {tm_f:>5.1f}/{tm_r:<6.1f} {prb_found:<6} {sz:<6} {flag_str}")
+                        print(f"{rank:<5} {final:<12.3f} {p3:<12.3f} {dg:<12.2f} {tm_f:>5.1f}/{tm_r:<6.1f} {prb_found:<6} {sz:<6} {flag_str}")
                 
                 # 8. Save Results to Disk
                 base_out_dir = config.get("output", {}).get("directory", "results")
@@ -3384,6 +3391,8 @@ qc:
                     "workflow": res_dict.get("workflow"),
                     "status": "success",
                     "score": res_dict.get("score"),
+                    "p3_penalty": top.get("p3_penalty"),
+                    "final_score": top.get("final_score"),
                     "created_at": res_dict.get("metadata", {}).get("timestamp")
                 }
                 if hasattr(result, "insilico_validation") and result.insilico_validation:

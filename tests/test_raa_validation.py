@@ -1,6 +1,7 @@
 """Tests for RAA In-Silico Validation (v1.2.0)."""
 
 import pytest
+import re
 import subprocess
 import sys
 import json
@@ -92,6 +93,20 @@ def test_cli_raa_validate(gapdh_sequence, tmp_path):
     with open(project_dir / "summary.json") as f:
         summary = json.load(f)
     assert "insilico_validation" in summary
+
+    # Printed scores must agree with the saved files (#13)
+    with open(project_dir / "alternatives.json") as f:
+        best = json.load(f)[0]
+    assert summary["p3_penalty"] == best["p3_penalty"] > 0
+    assert summary["final_score"] == best["final_score"]
+    assert (
+        f"Ranking score: {best['final_score']:.2f} | "
+        f"Primer3 penalty: {best['p3_penalty']:.2f}"
+    ) in result.stdout
+    assert re.search(
+        rf"^1 +{best['final_score']:.3f} +{best['p3_penalty']:.3f} ",
+        result.stdout, re.M,
+    )
 
 def test_cli_insilico_mode_raa(gapdh_sequence, tmp_path):
     """Test CLI primerlab insilico --mode raa command."""
