@@ -3,7 +3,7 @@ PrimerLab Logging System
 
 Per blueprint-logging-system.md:
 - Format: [YYYY-MM-DD HH:MM:SS][LEVEL] message
-- Supports workflow context prefix: [PCR], [qPCR], [CRISPR]
+- Supports workflow context prefix: [PCR], [qPCR], [RAA]
 - Two-phase initialization (buffer before output dir known)
 """
 

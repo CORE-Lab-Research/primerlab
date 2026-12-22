@@ -14,7 +14,7 @@ primerlab run <workflow> [options]
 
 | Argument | Required | Description |
 |----------|----------|-------------|
-| `workflow` | Yes | Workflow type: `pcr`, `qpcr`, or `crispr` |
+| `workflow` | Yes | Workflow type: `pcr`, `qpcr`, or `raa` |
 
 ## Options
 

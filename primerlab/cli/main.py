@@ -13,6 +13,16 @@ import json
 __version__ = "1.3.0"
 
 
+def _is_newer_version(latest, current):
+    """Compare dotted release numbers numerically; False if either is not one."""
+    try:
+        new, old = ([int(part) for part in v.split(".")] for v in (latest, current))
+    except ValueError:
+        return False
+    length = max(len(new), len(old))
+    return new + [0] * (length - len(new)) > old + [0] * (length - len(old))
+
+
 def _run_health_check():
     """
     Check all dependencies and show system info.
@@ -95,10 +105,10 @@ def _run_health_check():
             data = json.loads(response.read().decode())
             latest_version = data.get("tag_name", "").lstrip("v")
 
-            if latest_version and latest_version > __version__:
+            if _is_newer_version(latest_version, __version__):
                 print(f"🆕 New version available: v{latest_version}")
                 print(f"   Current: v{__version__}")
-                print(f"   Update: pip install git+https://github.com/CORE-Lab-Research/primerlab.git@v{latest_version}")
+                print("   Update: pip install --upgrade primerlab")
             else:
                 print(f"✅ You are on the latest version (v{__version__})")
     except Exception as e:
@@ -155,7 +165,7 @@ def main():
 
     # --- RUN Command ---
     run_parser = subparsers.add_parser("run", help="Run a specific workflow")
-    run_parser.add_argument("workflow", choices=["pcr", "qpcr", "crispr", "raa"], help="Workflow to run")
+    run_parser.add_argument("workflow", choices=["pcr", "qpcr", "raa"], help="Workflow to run")
     run_parser.add_argument("--config", "-c", type=str, help="Path to user config YAML file")
     run_parser.add_argument("--out", "-o", type=str, help="Override output directory")
     run_parser.add_argument("--debug", action="store_true", help="Enable debug logging")
@@ -1539,11 +1549,6 @@ def main():
         if not (hasattr(args, 'quiet') and args.quiet):
             logger.info(f"Starting PrimerLab v{__version__}")
             logger.info(f"Workflow: {args.workflow.upper()}")
-
-        # Early check for unimplemented workflows
-        if args.workflow == "crispr":
-            logger.error("CRISPR workflow is not yet implemented. Please use 'pcr' or 'qpcr'.")
-            sys.exit(2)
 
         try:
             # 2. Prepare CLI Overrides

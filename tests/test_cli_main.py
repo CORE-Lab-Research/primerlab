@@ -309,3 +309,31 @@ class TestMainInfoCommand:
                 main()
             except SystemExit:
                 pass
+
+
+@pytest.mark.parametrize("latest,current,newer", [
+    ("1.10.0", "1.9.0", True),
+    ("1.9.0", "1.10.0", False),
+    ("1.3.1", "1.3.0", True),
+    ("1.3.0", "1.3.0", False),
+    ("1.3", "1.3.0", False),
+    ("", "1.3.0", False),
+    ("2.0.0rc1", "1.3.0", False),
+])
+def test_is_newer_version(latest, current, newer):
+    """Versions are compared numerically, not as strings (#5)."""
+    from primerlab.cli.main import _is_newer_version
+
+    assert _is_newer_version(latest, current) is newer
+
+
+def test_run_does_not_offer_crispr(capsys):
+    """There is no CRISPR workflow, so argparse must reject it (#8)."""
+    from primerlab.cli.main import main
+
+    with patch.object(sys, "argv", ["primerlab", "run", "crispr"]):
+        with pytest.raises(SystemExit) as error:
+            main()
+
+    assert error.value.code == 2
+    assert "invalid choice" in capsys.readouterr().err
