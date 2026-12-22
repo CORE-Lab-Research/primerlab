@@ -126,3 +126,28 @@ def test_cli_insilico_mode_raa(gapdh_sequence, tmp_path):
     assert result.returncode == 0
     assert "Applying isothermal RAA parameters" in result.stdout or "Applying isothermal RAA parameters" in result.stderr
     assert "Predicted 1 products" in result.stdout or "PREDICTED PRODUCTS: 1" in result.stdout
+
+
+def test_cli_raa_default_config_outside_repo(gapdh_sequence, tmp_path, monkeypatch):
+    """`primerlab raa` without --config must work from any directory (#12)."""
+    from primerlab.cli.main import main
+    import primerlab.workflows.raa.workflow as raa_workflow
+
+    class ConfigSeen(Exception):
+        pass
+
+    seen = {}
+
+    def fake_workflow(config):
+        seen.update(config)
+        raise ConfigSeen
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(raa_workflow, "run_raa_workflow", fake_workflow)
+    monkeypatch.setattr(sys, "argv", ["primerlab", "raa", "-s", gapdh_sequence])
+
+    with pytest.raises((ConfigSeen, SystemExit)):
+        main()
+
+    assert seen["input"]["sequence"] == gapdh_sequence
+    assert "parameters" in seen and "qc" in seen

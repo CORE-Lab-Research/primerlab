@@ -3245,7 +3245,8 @@ qc:
         is_verbose = getattr(args, "verbose", False)
         
         # Load base config
-        config_path = args.config if args.config else "primerlab/config/raa_default.yaml"
+        default_config = Path(__file__).resolve().parent.parent / "config" / "raa_default.yaml"
+        config_path = args.config if args.config else default_config
         with open(config_path, "r") as f:
             config = yaml.safe_load(f)
 
