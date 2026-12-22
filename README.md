@@ -95,8 +95,8 @@ docker run --rm -v "$(pwd)":/data ghcr.io/core-lab-research/primerlab:1.3.0 \
     run pcr --config /data/config.yaml --out /data/results
 ```
 
-The image includes BLAST+ and the ViennaRNA Python bindings, but not yet the
-`RNAfold`/`RNAcofold` programs.
+The image includes BLAST+ and ViennaRNA (from 1.3.1 on, also the `RNAfold` and
+`RNAcofold` programs).
 
 ### As a snap
 

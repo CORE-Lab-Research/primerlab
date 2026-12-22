@@ -34,10 +34,14 @@ LABEL version="1.0.0"
 
 WORKDIR /app
 
-# Install system dependencies (BLAST+ only - ViennaRNA via pip)
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Install system dependencies. Debian ships vienna-rna in non-free.
+RUN sed -i 's/^Components: main$/Components: main non-free/' \
+        /etc/apt/sources.list.d/debian.sources \
+    && apt-get update && apt-get install -y --no-install-recommends \
     # BLAST+ for off-target detection
     ncbi-blast+ \
+    # RNAfold and RNAcofold for secondary-structure checks
+    vienna-rna \
     # Utilities
     wget \
     && rm -rf /var/lib/apt/lists/* \
