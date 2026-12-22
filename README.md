@@ -90,24 +90,22 @@ conda activate primerlab
 ### With Docker
 
 ```bash
-docker pull ghcr.io/core-lab-research/primerlab:1.3.0
-docker run --rm -v "$(pwd)":/data ghcr.io/core-lab-research/primerlab:1.3.0 \
+docker pull ghcr.io/core-lab-research/primerlab:1.3.1
+docker run --rm -v "$(pwd)":/data ghcr.io/core-lab-research/primerlab:1.3.1 \
     run pcr --config /data/config.yaml --out /data/results
 ```
 
-The image includes BLAST+ and ViennaRNA (from 1.3.1 on, also the `RNAfold` and
-`RNAcofold` programs).
+The image includes BLAST+ and ViennaRNA.
 
 ### As a snap
 
-A snap recipe is in [`snap/`](snap/snapcraft.yaml). It bundles BLAST+ and
-ViennaRNA and runs under strict confinement. The snap is not in the Snap Store
-yet; build and install it locally:
-
 ```bash
-snapcraft pack
-sudo snap install --dangerous primerlab_*.snap
+sudo snap install primerlab
 ```
+
+The snap (amd64) bundles BLAST+ and ViennaRNA and runs under strict
+confinement. To build it yourself, run `snapcraft pack` with the recipe in
+[`snap/`](snap/snapcraft.yaml).
 
 ### From source
 
@@ -396,7 +394,7 @@ If you use PrimerLab in your work, please cite the software, and also the
 tools it builds on (below), in particular Primer3:
 
 > Nandatama, E. (2026). *PrimerLab: A modular bioinformatics framework for
-> automated primer and probe design* (Version 1.3.0) [Computer software].
+> automated primer and probe design* (Version 1.3.1) [Computer software].
 > https://github.com/CORE-Lab-Research/primerlab
 
 Citation metadata is in [CITATION.cff](CITATION.cff); GitHub's "Cite this

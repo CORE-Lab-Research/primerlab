@@ -1,48 +1,27 @@
-# PrimerLab v1.3.0
+# PrimerLab v1.3.1
 
-PrimerLab has a new name on PyPI, an important fix to off-target checking, and
-a snap package.
+A bug-fix release. Two of the fixes affect results you may already have.
 
-## Renamed to `primerlab`
+## Please re-check earlier results
 
-```bash
-pip install primerlab
-```
+- **`primerlab dimer-matrix`:** ΔG values were 1000 times too large (cal/mol
+  shown as kcal/mol), so ordinary primer sets were graded F. Re-run any dimer
+  matrix made with an earlier version.
+- **qPCR probes:** the same unit error flagged probes with weak hairpins as too
+  stable. Warnings such as `Probe hairpin ΔG (-906.15) too stable` were wrong.
+- **Off-target settings in PCR configs:** `offtarget.evalue`, `identity` and
+  `max_hits` were ignored, and the defaults were used instead. If you changed
+  them, re-run the design. Results with the default settings are unchanged.
 
-The import name and the `primerlab` command are unchanged. The repository is
-now https://github.com/CORE-Lab-Research/primerlab (old links redirect) and the
-container image is `ghcr.io/core-lab-research/primerlab`. The old
-`primerlab-genomic` package on PyPI now just installs `primerlab`.
+## Also fixed
 
-## Off-target checking: please re-check earlier results
-
-In earlier versions, when `blastn` could not run, for example because the
-database was a plain FASTA file that had never been indexed, the off-target
-check found no hits and reported **perfect specificity (score 100, grade A)**.
-If you relied on `primerlab blast` or the off-target section of a report,
-results from those versions may not reflect a real search.
-
-In 1.3.0:
-
-- A search that fails is reported as failed: grade `N/A`, the pair is marked
-  as not specific, and `primerlab blast` exits with status 1.
-- A FASTA file given as the database is indexed with `makeblastdb`
-  automatically and cached under `~/.primerlab/blastdb/`.
-- `primerlab run --blast --blast-db <db>` now actually runs the check and
-  writes it to `result.json`.
-
-## Ranking change
-
-QC-passing candidates are now ordered by PrimerLab's composite quality score,
-with Primer3's penalty breaking ties. The same config can therefore pick a
-different primer pair than 1.2. Set `qc.ranking_mode: penalty` to keep the old
-order.
-
-## Also in this release
-
-- PDF reports work from a pip install (templates are packaged, and the PDF
-  dependency is now `xhtml2pdf`).
-- Snap package for Linux, bundling BLAST+ and ViennaRNA.
-- Reproducible manuscript benchmarks in `benchmarks/`.
+- `primerlab raa` works without `--config` from any directory.
+- The RAA summary shows the ranking score and the Primer3 penalty separately,
+  instead of a penalty of 0.000 for every candidate. `summary.json` has both,
+  as `final_score` and `p3_penalty`.
+- The Docker and Singularity images include `RNAfold` and `RNAcofold`.
+- The update check compares version numbers correctly and suggests
+  `pip install --upgrade primerlab`.
+- `primerlab run crispr` is gone from the help; it was never implemented.
 
 Full list of changes: [CHANGELOG.md](CHANGELOG.md).
