@@ -151,7 +151,8 @@ class DimerMatrixAnalyzer:
                 dna_conc=self.dna_conc,
             )
 
-            dg = result.dg if hasattr(result, 'dg') else 0.0
+            # primer3 reports cal/mol; thresholds and grades use kcal/mol
+            dg = result.dg / 1000.0 if hasattr(result, 'dg') else 0.0
             tm = result.tm if hasattr(result, 'tm') else 0.0
             structure = result.ascii_structure if hasattr(result, 'ascii_structure') else ""
 

@@ -156,3 +156,27 @@ class TestAnalyzeDimerMatrix:
         result = analyze_dimer_matrix(primers, dg_threshold=-3.0)
         
         assert isinstance(result, DimerMatrixResult)
+
+
+class TestDimerUnits:
+    """primer3 returns cal/mol, but thresholds and grades are in kcal/mol."""
+
+    def test_moderate_dimer_is_not_problematic(self):
+        result = analyze_dimer_matrix([
+            {"name": "F", "sequence": "GTCTCCTCTGACTTCAACAGCG"},
+            {"name": "R", "sequence": "ACCACCCTGTTGCTGTAGCCAA"},
+        ])
+
+        assert -6.0 < result.worst_dg < 0
+        assert result.problematic_pairs == []
+        assert result.grade != "F"
+
+    def test_strong_dimer_is_problematic(self):
+        result = analyze_dimer_matrix([
+            {"name": "F", "sequence": "GGGCCGCGGATCCGCTAGCGGG"},
+            {"name": "R", "sequence": "CCCGCTAGCGGATCCGCGGCCC"},
+        ])
+
+        assert -100 < result.worst_dg < -8.0
+        assert ("F", "R") in result.problematic_pairs
+        assert result.grade == "F"
