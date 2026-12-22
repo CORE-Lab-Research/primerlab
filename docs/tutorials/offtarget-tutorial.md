@@ -119,9 +119,9 @@ offtarget:
   enabled: true
   database: "/path/to/genome_db"
   mode: auto  # auto, blast, biopython
-  max_targets: 100
   evalue: 10
-  threads: 4
+  identity: 70
+  max_hits: 50
 ```
 
 ---

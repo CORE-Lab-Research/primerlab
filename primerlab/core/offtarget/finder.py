@@ -10,6 +10,7 @@ from pathlib import Path
 
 from primerlab.core.logger import get_logger
 from primerlab.core.models.blast import BlastHit, BlastResult, SpecificityResult, AlignmentMethod
+from primerlab.core.tools.blast_wrapper import DEFAULT_BLAST_PARAMS
 from primerlab.core.tools.primer_aligner import PrimerAligner, AlignmentMode
 
 logger = get_logger()
@@ -321,7 +322,15 @@ class OfftargetFinder:
 
         # Initialize aligner
         mode_enum = AlignmentMode(mode.lower())
-        self.aligner = PrimerAligner(mode=mode_enum, blast_params=self.params)
+        # BlastWrapper has its own parameter names
+        blast_params = {
+            "evalue": self.params["evalue_threshold"],
+            "max_target_seqs": max(
+                DEFAULT_BLAST_PARAMS["max_target_seqs"], self.params["max_offtargets"]
+            ),
+            **self.params,
+        }
+        self.aligner = PrimerAligner(mode=mode_enum, blast_params=blast_params)
 
     def find_offtargets(
         self,

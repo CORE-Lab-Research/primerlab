@@ -258,9 +258,19 @@ def run_pcr_workflow(config: Dict[str, Any]) -> WorkflowResult:
                 rev_primer = primers.get("reverse")
 
                 if fwd_primer and rev_primer:
+                    config_to_param = {
+                        "evalue": "evalue_threshold",
+                        "identity": "identity_threshold",
+                        "max_hits": "max_offtargets",
+                    }
                     finder = OfftargetFinder(
                         database=database,
-                        mode=offtarget_config.get("mode", "auto")
+                        mode=offtarget_config.get("mode", "auto"),
+                        params={
+                            param: offtarget_config[key]
+                            for key, param in config_to_param.items()
+                            if offtarget_config.get(key) is not None
+                        },
                     )
 
                     offtarget_result = finder.find_primer_pair_offtargets(

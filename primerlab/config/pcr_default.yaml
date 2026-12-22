@@ -34,11 +34,6 @@ qc:
   dimer_dg_min: -6.0
   tm_diff_max: 3.0
 
-offtarget:
-  enabled: false
-  blast_path: "blastn"
-  database: null
-
 output:
   directory: "primerlab_out"
   report_format: "md"
@@ -56,4 +51,4 @@ offtarget:
   mode: auto              # auto, blast, or biopython
   evalue: 10.0            # E-value threshold
   identity: 70.0          # Minimum identity %
-  max_hits: 50            # Maximum hits to report
+  max_hits: 50            # Maximum hits to count; a low cap also raises the score

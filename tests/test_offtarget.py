@@ -209,3 +209,65 @@ class TestFindOfftargetsFunction:
         )
         
         assert isinstance(result, OfftargetResult)
+
+
+class TestSearchSettings:
+    """User settings must reach the search (#4)."""
+
+    def test_finder_params_reach_blast(self):
+        from primerlab.core.offtarget.finder import OfftargetFinder
+
+        params = {"evalue_threshold": 0.5, "max_offtargets": 250}
+        finder = OfftargetFinder(database="db.fasta", params=params)
+
+        blast = finder.aligner.blast_wrapper.params
+        assert blast["evalue"] == 0.5
+        assert blast["max_target_seqs"] == 250
+
+    def test_default_blast_params_are_unchanged(self):
+        from primerlab.core.offtarget.finder import OfftargetFinder
+        from primerlab.core.tools.blast_wrapper import DEFAULT_BLAST_PARAMS
+
+        blast = OfftargetFinder(database="db.fasta").aligner.blast_wrapper.params
+        for key, value in DEFAULT_BLAST_PARAMS.items():
+            assert blast[key] == value, key
+
+    def test_pcr_config_reaches_finder(self, gapdh_sequence, monkeypatch):
+        from primerlab.core.config_loader import load_and_merge_config
+        import primerlab.core.offtarget.finder as finder_module
+        from primerlab.workflows.pcr.workflow import run_pcr_workflow
+
+        seen = {}
+
+        class FakeFinder:
+            def __init__(self, **kwargs):
+                seen.update(kwargs)
+                raise RuntimeError("stop before searching")
+
+        monkeypatch.setattr(finder_module, "OfftargetFinder", FakeFinder)
+        config = load_and_merge_config("pcr", cli_overrides={
+            "input": {"sequence": gapdh_sequence},
+            "offtarget": {
+                "enabled": True, "database": "db.fasta",
+                "evalue": 0.5, "identity": 95.0, "max_hits": 7,
+            },
+        })
+        run_pcr_workflow(config)
+
+        assert seen["params"] == {
+            "evalue_threshold": 0.5,
+            "identity_threshold": 95.0,
+            "max_offtargets": 7,
+        }
+
+
+def test_default_configs_have_no_duplicate_sections():
+    """YAML silently keeps only the last of two identical keys (#4)."""
+    from collections import Counter
+    from pathlib import Path
+    import re
+    import primerlab
+
+    for path in (Path(primerlab.__file__).parent / "config").glob("*.yaml"):
+        keys = Counter(re.findall(r"^(\w+):", path.read_text(encoding="utf-8"), re.M))
+        assert max(keys.values()) == 1, path.name
