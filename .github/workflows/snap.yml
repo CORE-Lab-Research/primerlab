@@ -1,0 +1,113 @@
+# Build and test the snap, and upload it to the Snap Store on a GitHub release.
+#
+# Releases go to the candidate channel. After checking the result, promote it:
+#   snapcraft release primerlab <revision> stable
+#
+# Uploading needs the secret SNAPCRAFT_STORE_CREDENTIALS in the "snap-store"
+# environment, made with "snapcraft export-login" and limited to this snap.
+# The credentials expire and have to be renewed.
+
+name: Snap
+
+on:
+  release:
+    types: [published]
+  pull_request:  # Build and test without uploading
+    paths:
+      - snap/**
+      - pyproject.toml
+      - .github/workflows/snap.yml
+  workflow_dispatch:  # Build and test without uploading
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build snap
+        id: build
+        uses: canonical/action-build@v1
+
+      - name: Install snap
+        env:
+          SNAP_FILE: ${{ steps.build.outputs.snap }}
+        run: sudo snap install --dangerous "$SNAP_FILE"
+
+      - name: Check version
+        run: |
+          expected=$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          if [ "$GITHUB_EVENT_NAME" = release ] && [ "$GITHUB_REF_NAME" != "v$expected" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match version $expected" >&2
+            exit 1
+          fi
+          primerlab --version | grep -Fx "PrimerLab v$expected"
+
+      - name: Check bundled programs
+        run: |
+          for tool in RNAfold RNAcofold; do
+            snap run --shell primerlab -c "$tool --version"
+          done
+          snap run --shell primerlab -c "blastn -version"
+
+      - name: Design primers and check them with BLAST
+        run: |
+          # Strict confinement allows non-hidden files in the home directory
+          work="$HOME/snap-test"
+          mkdir -p "$work"
+          python3 - "$work" <<'PY'
+          import pathlib, sys
+          work = pathlib.Path(sys.argv[1])
+          record = pathlib.Path("examples/multi_sequences.fasta").read_text().split(">")[1]
+          sequence = "".join(record.splitlines()[1:])
+          (work / "target.fasta").write_text(f">target\n{sequence}\n")
+          (work / "pcr.yaml").write_text(
+              "workflow: pcr\n"
+              f"input:\n  sequence: {sequence}\n"
+              f"offtarget:\n  enabled: true\n  mode: blast\n  database: {work}/target.fasta\n"
+          )
+          PY
+          cd "$work"
+          primerlab run pcr --config pcr.yaml --out results
+          python3 - <<'PY'
+          import json, pathlib
+          result = json.loads(next(pathlib.Path("results").rglob("result.json")).read_text())
+          assert result["primers"]["forward"]["sequence"], "no primers designed"
+          check = result["offtarget_check"]
+          assert not check["search_failed"], check["errors"]
+          assert check["forward_offtargets"] >= 1, "BLAST did not find the template"
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snap
+          path: ${{ steps.build.outputs.snap }}
+          if-no-files-found: error
+
+  publish:
+    name: Upload to the candidate channel
+    needs: build
+    if: github.event_name == 'release' && !github.event.release.prerelease
+    runs-on: ubuntu-24.04
+    environment:
+      name: snap-store
+      url: https://snapcraft.io/primerlab
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: snap
+
+      - name: Install snapcraft
+        run: sudo snap install snapcraft --classic
+
+      - name: Upload snap
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        run: snapcraft upload --release=candidate ./*.snap
