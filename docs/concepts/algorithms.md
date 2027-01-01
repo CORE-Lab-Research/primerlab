@@ -17,6 +17,8 @@ The core primer search is performed by [Primer3](https://github.com/primer3-org/
 
 For secondary structure prediction (hairpins, dimers), PrimerLab uses the nearest-neighbor thermodynamic model provided by [ViennaRNA](https://www.tbi.univie.ac.at/RNA/).
 
+DNA is folded with ViennaRNA's DNA energy parameters (Mathews et al., 2004). Sequences that contain U are folded with the RNA parameters. If the installed ViennaRNA has no built-in DNA parameters, PrimerLab prints a warning and uses the RNA parameters, which make DNA structures look more stable than they are.
+
 ### Why use thermodynamics?
 
 Simple string matching (e.g., counting matching bases) is insufficient for predicting DNA hybridization. Thermodynamics calculates the **Gibbs Free Energy (ΔG)**, which predicts the *stability* of a structure.

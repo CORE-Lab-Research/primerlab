@@ -1,18 +1,28 @@
 import subprocess
 import shutil
+from pathlib import Path
 from typing import Dict, Any, Tuple
 from primerlab.core.exceptions import ToolExecutionError
 from primerlab.core.logger import get_logger
 
 logger = get_logger()
 
+# Energy parameter sets, as recorded in results
+DNA_PARAMETERS = "dna_mathews2004"
+RNA_PARAMETERS = "rna_turner2004"
+
+
 class ViennaWrapper:
     """
     Wrapper for ViennaRNA tools (RNAfold, RNAcofold).
     Gracefully handles missing installation.
+
+    DNA is folded with the DNA energy parameters of Mathews et al. (2004).
+    Sequences containing U are treated as RNA.
     """
 
     _warned = False  # Class-level flag to avoid repeated warnings
+    _fallback_warned = False
 
     def __init__(self):
         self.rnafold_path = shutil.which("RNAfold")
@@ -33,6 +43,43 @@ class ViennaWrapper:
         """Check if ViennaRNA tools are available."""
         return self.rnafold_path is not None
 
+    def _run(self, program: str, sequence: str, temp: float) -> Tuple[str, str]:
+        """
+        Run a ViennaRNA program on one input line.
+
+        Returns:
+            Tuple of (stdout, energy parameter set that was used).
+        """
+        cmd = [program, "--noPS", "-T", f"{temp}"]
+        is_rna = "U" in sequence.upper()
+        if not is_rna:
+            # "DNA" names the parameter set built into ViennaRNA, not a file
+            cmd += ["-P", "DNA"]
+
+        process = subprocess.run(
+            cmd, input=sequence, capture_output=True, text=True
+        )
+        if process.returncode != 0:
+            raise ToolExecutionError(
+                f"{Path(program).name} failed: {process.stderr}", "ERR_TOOL_VIENNA"
+            )
+
+        if is_rna:
+            return process.stdout, RNA_PARAMETERS
+
+        # Versions without the built-in set look for a file called "DNA", then
+        # carry on with RNA parameters and still exit with 0.
+        if "can't open file" in process.stderr.lower():
+            if not ViennaWrapper._fallback_warned:
+                ViennaWrapper._fallback_warned = True
+                logger.warning(
+                    "This ViennaRNA version has no built-in DNA parameters; "
+                    "folding DNA with RNA parameters instead. "
+                    "Update ViennaRNA for accurate DNA energies."
+                )
+            return process.stdout, RNA_PARAMETERS
+        return process.stdout, DNA_PARAMETERS
+
     def fold(self, sequence: str, temp: float = 37.0) -> Dict[str, Any]:
         """
         Calculates secondary structure and MFE (Minimum Free Energy) using RNAfold.
@@ -42,34 +89,14 @@ class ViennaWrapper:
             temp: Temperature in Celsius (default 37.0).
             
         Returns:
-            Dict containing 'structure', 'mfe', and 'raw_output'.
+            Dict containing 'structure', 'mfe', 'raw', and 'parameters'
+            (the energy parameter set used).
         """
         if not self.rnafold_path:
             return {"mfe": 0.0, "structure": "", "error": "RNAfold not found"}
 
-        # RNAfold expects input via stdin
-        # Parameter --noPS prevents generating postscript files
-        # Parameter -T sets temperature
-        # Parameter --dangles=2 is default (folding with dangling end energies)
-        # Note: For DNA primers, we should ideally use DNA parameters (-P dna_mathews2004.par),
-        # but standard RNAfold uses RNA parameters. For relative stability it's often acceptable,
-        # or we can add a parameter to load DNA params if available.
-
-        cmd = [self.rnafold_path, "--noPS", "-T", f"{temp}"]
-
         try:
-            process = subprocess.Popen(
-                cmd,
-                stdin=subprocess.PIPE,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                text=True,
-                shell=False
-            )
-            stdout, stderr = process.communicate(input=sequence)
-
-            if process.returncode != 0:
-                raise ToolExecutionError(f"RNAfold failed: {stderr}", "ERR_TOOL_RNAFOLD")
+            stdout, parameters = self._run(self.rnafold_path, sequence, temp)
 
             # Parse Output
             # Output format:
@@ -88,7 +115,8 @@ class ViennaWrapper:
                 return {
                     "structure": structure,
                     "mfe": mfe,
-                    "raw": stdout
+                    "raw": stdout,
+                    "parameters": parameters,
                 }
             else:
                 raise ToolExecutionError("Unexpected RNAfold output format", "ERR_TOOL_RNAFOLD_PARSE")
@@ -106,21 +134,9 @@ class ViennaWrapper:
             return {"mfe": 0.0, "structure": "", "error": "RNAcofold not found"}
 
         input_seq = f"{seq1}&{seq2}"
-        cmd = [self.rnacofold_path, "--noPS", "-T", f"{temp}"]
 
         try:
-            process = subprocess.Popen(
-                cmd,
-                stdin=subprocess.PIPE,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                text=True,
-                shell=False
-            )
-            stdout, stderr = process.communicate(input=input_seq)
-
-            if process.returncode != 0:
-                raise ToolExecutionError(f"RNAcofold failed: {stderr}", "ERR_TOOL_RNACOFOLD")
+            stdout, parameters = self._run(self.rnacofold_path, input_seq, temp)
 
             # Parse Output
             # SEQUENCE&SEQUENCE
@@ -136,7 +152,8 @@ class ViennaWrapper:
                 return {
                     "structure": structure,
                     "mfe": mfe,
-                    "raw": stdout
+                    "raw": stdout,
+                    "parameters": parameters,
                 }
             else:
                 raise ToolExecutionError("Unexpected RNAcofold output format", "ERR_TOOL_RNACOFOLD_PARSE")

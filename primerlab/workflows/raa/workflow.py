@@ -429,7 +429,8 @@ def run_raa_workflow(config: Dict[str, Any]) -> WorkflowResult:
                 res["amplicon"].sequence = amp_seq
                 res["qc"].additional_metrics = {
                     "vienna_dg": v_res["dg"],
-                    "normalized_dg": v_res["normalized_dg"]
+                    "normalized_dg": v_res["normalized_dg"],
+                    "energy_parameters": v_res.get("energy_parameters"),
                 }
 
                 vienna_penalty = 0.0

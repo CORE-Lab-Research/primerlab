@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- ViennaRNA folds DNA with its DNA energy parameters (Mathews et al., 2004)
+  instead of the RNA parameters. ΔG values from amplicon analysis, the
+  compatibility and multiplex dimer checks, and RAA target accessibility are
+  less negative than before, so fewer structures and dimers are flagged. PCR
+  and qPCR primer selection uses Primer3 and does not change (#7).
+
 ### Fixed
 
 - `cached_delta_g` always returned `None`.

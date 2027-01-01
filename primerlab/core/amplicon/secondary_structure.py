@@ -6,6 +6,7 @@ minimum free energy (MFE) secondary structure.
 """
 
 import logging
+import threading
 from typing import Tuple, List, Optional
 
 import RNA
@@ -18,12 +19,29 @@ logger = logging.getLogger(__name__)
 DG_WARNING_THRESHOLD = -3.0  # kcal/mol
 DG_ERROR_THRESHOLD = -8.0    # kcal/mol
 
+# ViennaRNA keeps the loaded energy parameters in global state
+_PARAMETER_LOCK = threading.Lock()
+
+
+def _dna_fold_compound(sequence: str) -> "RNA.fold_compound":
+    """Create a fold compound that uses the DNA parameters of Mathews (2004)."""
+    md = RNA.md()
+    md.temperature = 37.0
+    md.dangles = 2
+    with _PARAMETER_LOCK:
+        RNA.params_load_DNA_Mathews2004()
+        try:
+            # The fold compound keeps its own copy of the parameters
+            return RNA.fold_compound(sequence, md)
+        finally:
+            RNA.params_load_RNA_Turner2004()  # ViennaRNA's default
+
 
 class SecondaryStructureAnalyzer:
     """
     Predicts secondary structure of DNA amplicons using ViennaRNA.
     
-    Uses DNA parameters (--dangles=2 --temp=37) for accurate modeling.
+    Uses DNA energy parameters (Mathews et al., 2004) at 37 °C.
     """
 
     def __init__(self, config: dict = None):
@@ -51,16 +69,7 @@ class SecondaryStructureAnalyzer:
         """
         seq = sequence.upper().replace("U", "T")
 
-        # Create fold compound with DNA parameters
-        md = RNA.md()
-        md.temperature = 37.0
-        md.dangles = 2
-
-        # Convert T to U for RNA folding (ViennaRNA uses RNA)
-        rna_seq = seq.replace("T", "U")
-
-        fc = RNA.fold_compound(rna_seq, md)
-        structure, mfe = fc.mfe()
+        structure, mfe = _dna_fold_compound(seq).mfe()
 
         # Find problematic regions (stems with low ΔG)
         problematic = self._find_problematic_regions(structure, mfe)

@@ -310,8 +310,7 @@ results are combined with the Primer3 penalty into a 0–100 quality score. The
 thresholds follow SantaLucia (1998), SantaLucia and Hicks (2004), Owczarzy et al.
 (2004), Untergasser et al. (2012) and Rychlik and Rhoads (1989). Secondary
 structure of primers and amplicons can also be evaluated with ViennaRNA (Lorenz
-et al., 2011); it folds with ViennaRNA's default (RNA) energy parameters, which
-PrimerLab uses as a relative measure of stability.
+et al., 2011), using its DNA energy parameters (Mathews et al., 2004).
 
 **Ranking.** Candidates that pass QC are ordered by the composite quality score,
 with the Primer3 penalty as tie-breaker. Setting `qc.ranking_mode: penalty`
@@ -448,6 +447,10 @@ repository" button exports it as APA or BibTeX.
 - Lorenz, R., Bernhart, S. H., Höner zu Siederdissen, C., et al. (2011).
   ViennaRNA Package 2.0. *Algorithms for Molecular Biology*, 6, 26.
   https://doi.org/10.1186/1748-7188-6-26
+- Mathews, D. H., Disney, M. D., Childs, J. L., et al. (2004). Incorporating
+  chemical modification constraints into a dynamic programming algorithm for
+  prediction of RNA secondary structure. *PNAS*, 101(19), 7287–7292.
+  https://doi.org/10.1073/pnas.0401799101
 - Owczarzy, R., You, Y., Moreira, B. G., et al. (2004). Effects of sodium ions on
   DNA duplex oligomers: improved predictions of melting temperatures.
   *Biochemistry*, 43(12), 3537–3554. https://doi.org/10.1021/bi034621r

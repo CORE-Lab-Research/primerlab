@@ -198,5 +198,6 @@ class RAAQC(BaseQC):
             "accessible": is_accessible,
             "dg": res["mfe"],
             "normalized_dg": normalized_dg,
+            "energy_parameters": res.get("parameters"),
             "warnings": warnings
         }
