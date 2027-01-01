@@ -117,7 +117,7 @@ def cached_delta_g(sequence: str) -> Optional[float]:
         from primerlab.core.tools.vienna_wrapper import ViennaWrapper
         wrapper = ViennaWrapper()
         result = wrapper.fold(sequence)
-        dg = result.get('delta_g') if result else None
+        dg = result['mfe'] if 'error' not in result else None
         _dg_cache[sequence] = dg
         return dg
     except Exception as e:

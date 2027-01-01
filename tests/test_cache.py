@@ -3,6 +3,8 @@ Tests for cache module (v0.8.3).
 
 Tests LRU caching for Tm, GC, and ΔG calculations.
 """
+import shutil
+
 import pytest
 from primerlab.core.cache import (
     cached_calc_tm,
@@ -122,9 +124,17 @@ class TestCachedDeltaG:
         # Results should be same
         assert dg1 == dg2
         
-        # Cache size should not increase on second call
-        # (might be None if ViennaRNA not installed)
-        
+        assert stats2["dg_cache"]["size"] == stats1["dg_cache"]["size"]
+
+    @pytest.mark.skipif(shutil.which("RNAfold") is None, reason="RNAfold not installed")
+    def test_delta_g_returns_the_energy(self):
+        """Test that the folding energy is returned, not None."""
+        clear_caches()
+
+        dg = cached_delta_g("GGGGTTTTCCCCTTGCGCTTTTGCGC")
+        assert isinstance(dg, float)
+        assert dg < 0
+
 
 class TestCacheStats:
     """Tests for cache statistics."""

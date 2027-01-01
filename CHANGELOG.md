@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `cached_delta_g` always returned `None`.
+
 ## [1.3.1] - 2026-12-28
 
 ### Fixed
