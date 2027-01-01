@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   compatibility and multiplex dimer checks, and RAA target accessibility are
   less negative than before, so fewer structures and dimers are flagged. PCR
   and qPCR primer selection uses Primer3 and does not change (#7).
+- The RAA accessibility threshold is now -11 kcal/mol per 100 nt instead of
+  -25, to match the DNA energy scale. On 32 benchmark loci it flags 32% of the
+  top candidates, against 39% before, and rankings differ for some loci (#7).
 
 ### Fixed
 

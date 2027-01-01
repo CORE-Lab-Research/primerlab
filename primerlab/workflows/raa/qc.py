@@ -15,8 +15,15 @@ from typing import Dict, Any, List
 from primerlab.core.models import Primer, QCResult
 from primerlab.core.logger import get_logger
 from primerlab.core.qc import BaseQC
+from primerlab.core.tools.vienna_wrapper import RNA_PARAMETERS
 
 logger = get_logger()
+
+# Amplicons at or below this ΔG (kcal/mol per 100 nt) count as too stable.
+# These are heuristics, not experimentally validated limits. The DNA value was
+# chosen to flag a similar share of amplicons as the older RNA value.
+MIN_NORMALIZED_DG_DNA = -11.0
+MIN_NORMALIZED_DG_RNA = -25.0  # when ViennaRNA has no DNA parameters
 
 
 class RAAQC(BaseQC):
@@ -186,9 +193,12 @@ class RAAQC(BaseQC):
         # Calculate structure for the whole 150-200bp zone
         res = vienna.fold(sequence)
         
-        # Heuristic: if dG per 100bp is lower than -20, it's quite stable
         normalized_dg = (res["mfe"] / len(sequence)) * 100
-        is_accessible = normalized_dg > -25.0 # Threshold for accessibility
+        if res.get("parameters") == RNA_PARAMETERS:
+            threshold = MIN_NORMALIZED_DG_RNA
+        else:
+            threshold = MIN_NORMALIZED_DG_DNA
+        is_accessible = normalized_dg > threshold
         
         warnings = []
         if not is_accessible:

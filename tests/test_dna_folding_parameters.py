@@ -120,3 +120,20 @@ def test_raa_target_structure_records_the_parameters():
 
     result = RAAQC({}).evaluate_target_structure(HAIRPIN * 4)
     assert result["energy_parameters"] == DNA_PARAMETERS
+
+
+@pytest.mark.parametrize("parameters, mfe, accessible", [
+    (DNA_PARAMETERS, -10.9, True),
+    (DNA_PARAMETERS, -11.0, False),
+    (RNA_PARAMETERS, -24.9, True),
+    (RNA_PARAMETERS, -25.0, False),
+])
+def test_raa_threshold_follows_the_energy_scale(monkeypatch, parameters, mfe, accessible):
+    from primerlab.workflows.raa.qc import RAAQC
+
+    monkeypatch.setattr(
+        ViennaWrapper, "fold", lambda self, seq: {"mfe": mfe, "parameters": parameters}
+    )
+    result = RAAQC({}).evaluate_target_structure("A" * 100)
+    assert result["accessible"] is accessible
+    assert bool(result["warnings"]) is not accessible
